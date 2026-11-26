@@ -1,7 +1,7 @@
 /* Mis gastos · service worker: permite abrir la app sin conexión.
    Si publicas una versión nueva de index.html, sube también este archivo cambiando VERSION. */
-const VERSION = 'mis-gastos-v19';
-const BASICOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const VERSION = 'mis-gastos-v21';
+const BASICOS = ['./', './index.html', './visor.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(BASICOS)).then(() => self.skipWaiting()));

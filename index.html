@@ -1785,6 +1785,7 @@ function abrirAjustes(){
     ['infl','📊','Inflación de referencia', String(D.ajustes.inflacion ?? 0).replace('.',',') + ' % anual'],
     ['bloqueo','🔒','Bloqueo con PIN', bloq().activo ? 'Activado' + (bloq().huella ? ' · con huella o Face ID' : '') : 'Desactivado'],
     ['ayuda','❓','Ayuda', 'Qué es cada cosa y primeros pasos'],
+    ['visor','📊','Visor de tus finanzas','Gráficas, estadísticas y el recorrido de tu dinero'],
     ['tema','🎨','Apariencia', (COLORES[D.ajustes.color||'verde'] || COLORES.verde).n + ' · modo ' + { auto:'automático', light:'claro', dark:'oscuro' }[D.ajustes.tema||'auto']],
     ['perfil','🙂','Tu nombre', D.perfil.nombre || 'Sin poner'],
     ['borrar','🗑️','Borrar todos los datos', 'Empezar de cero en este móvil']
@@ -1792,7 +1793,7 @@ function abrirAjustes(){
   const box = document.createElement('div');
   box.innerHTML = `<div class="grupo">${items.map(([k,e,t,d]) => `<button type="button" class="ajuste" data-a="${k}"><span class="e">${e}</span><span class="t"><b>${t}</b><small>${esc(d)}</small></span><span class="flecha">›</span></button>`).join('')}</div>
     <p class="hint" style="text-align:center;margin-top:16px">Tus datos están guardados solo en este móvil.</p>`;
-  const map = { bloqueo:ajustesBloqueo, ayuda:() => ayuda(st.tab, true), informes:ajustesInformes, cuenta:verCuentas, infl:ajustesInflacion, reglas:ajustesReglas, cotiz:ajustesCotiz, copia:ajustesCopia, cats:ajustesCats, pres:ajustesPres, fijos:ajustesFijos, tema:ajustesTema, perfil:ajustesPerfil, borrar:ajustesBorrar };
+  const map = { visor:() => { guardar(); try { sessionStorage.setItem('mis-gastos:visor', String(Date.now())); } catch(e){} location.href = 'visor.html#resumen'; }, bloqueo:ajustesBloqueo, ayuda:() => ayuda(st.tab, true), informes:ajustesInformes, cuenta:verCuentas, infl:ajustesInflacion, reglas:ajustesReglas, cotiz:ajustesCotiz, copia:ajustesCopia, cats:ajustesCats, pres:ajustesPres, fijos:ajustesFijos, tema:ajustesTema, perfil:ajustesPerfil, borrar:ajustesBorrar };
   box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => map[b.dataset.a]());
   abrirSheet('Ajustes', box);
 }
