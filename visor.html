@@ -173,18 +173,7 @@ h3{font-size:1rem;margin:0}
 .opcion .campo2 .euros{width:100%;min-height:38px;padding:0 8px}
 .campo2 small{font-size:.78rem;color:var(--muted);min-height:1em}
 .campo2 small .link-b{font-size:.78rem}
-.fcards{display:none;gap:10px}
-.fcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
-.fcard header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.fcard header i{width:11px;height:11px;border-radius:3px;flex:none}
-.fcard header b{flex:1}
-.fcard header span{font-size:.8rem;color:var(--muted);white-space:nowrap}
-.fcard .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
-.fcard .fgrid span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
-.fcard .fgrid b{font-variant-numeric:tabular-nums;font-size:.92rem;white-space:nowrap}
-.fcard .fgrid .fin b{font-weight:800;font-size:1rem}
-.fcard.total{background:var(--surface);border-width:2px;border-color:var(--ink)}
-@media (max-width:640px){.solo-ancho{display:none}.fcards{display:grid}
+@media (max-width:640px){
   .hitos .kpi{padding:9px 10px}.hitos .kpi>span{font-size:.64rem;letter-spacing:.04em;white-space:nowrap}.hitos .kpi b{font-size:1.25rem}
   #futModo button{padding:5px 10px}}
 .btn-grande{position:absolute;top:-4px;right:-2px;z-index:2;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;opacity:.9}
@@ -1472,11 +1461,6 @@ function vFuturo(){
     const filasT = sim.series.map((x, i) => { const fin = u.por[i], ap = u.apor[i];
       return `<tr style="${ocu.has(x.id) && modo === 'prod' ? 'opacity:.5' : ''}"><td><i class="pt" style="background:${x.color}"></i>${esc(x.nombre)}</td><td class="n">${fmt(sim.filas[0].por[i])}</td><td class="n">${fmt(mesesP[i])}</td><td class="n">${String(Math.round(rents[i] * 10) / 10).replace('.', ',')} %</td>
         ${hitosT.map(a => `<td class="n${a === F.anios ? ' fuerte' : ''}">${fmt(fila(a).por[i])}</td>`).join('')}<td class="n">${fmt(ap)}</td><td class="n ${fin - ap < 0 ? 'neg' : 'pos'}">${fmtS(fin - ap)}</td></tr>`; }).join('');
-    $('#futCards').innerHTML = sim.series.map((x, i) => { const fin = u.por[i], ap = u.apor[i];
-      return `<div class="fcard" style="${ocu.has(x.id) && modo === 'prod' ? 'opacity:.5' : ''}"><header><i style="background:${x.color}"></i><b>${esc(x.nombre)}</b><span>${fmt(mesesP[i])}/mes · ${String(Math.round(rents[i] * 10) / 10).replace('.', ',')} %</span></header>
-        <div class="fgrid"><div><span>Hoy</span><b>${fmt(sim.filas[0].por[i])}</b></div>${hitosT.map(a => `<div class="${a === F.anios ? 'fin' : ''}"><span>En ${a} ${a === 1 ? 'año' : 'años'}</span><b>${fmt(fila(a).por[i])}</b></div>`).join('')}
-        <div><span>Pones tú</span><b>${fmt(ap)}</b></div><div><span>Gana</span><b class="${fin - ap < 0 ? 'neg' : 'pos'}">${fmtS(fin - ap)}</b></div></div></div>`; }).join('')
-      + `<div class="fcard total"><header><b>Total</b><span>${fmt(sim.mensual)}/mes</span></header><div class="fgrid"><div><span>Hoy</span><b>${fmt(sim.C.total)}</b></div>${hitosT.map(a => `<div class="${a === F.anios ? 'fin' : ''}"><span>En ${a} ${a === 1 ? 'año' : 'años'}</span><b>${fmt(fila(a).total)}</b></div>`).join('')}<div><span>Pones tú</span><b>${fmt(u.aportado)}</b></div><div><span>Gana</span><b class="${gan < 0 ? 'neg' : 'pos'}">${fmtS(gan)}</b></div></div></div>`;
     $('#futTabP').textContent = `Cuánto tendrías en cada una con lo que metes al mes y su rentabilidad. "Pones tú" es lo que tiene hoy más lo que meterás en ${F.anios} ${F.anios === 1 ? 'año' : 'años'}.`;
     $('#futTab').innerHTML = `<thead><tr><th>Cuenta o fondo</th><th class="n">Hoy</th><th class="n">Al mes</th><th class="n">Rentab.</th>${hitosT.map(a => `<th class="n">En ${a} ${a === 1 ? 'año' : 'años'}<br><small>${anioIni + a}</small></th>`).join('')}<th class="n">Pones tú</th><th class="n">Gana</th></tr></thead>
       <tbody>${filasT}</tbody><tfoot><tr><td>Total</td><td class="n">${fmt(sim.C.total)}</td><td class="n">${fmt(sim.mensual)}</td><td></td>${hitosT.map(a => `<td class="n">${fmt(fila(a).total)}</td>`).join('')}<td class="n">${fmt(u.aportado)}</td><td class="n ${gan < 0 ? 'neg' : 'pos'}">${fmtS(gan)}</td></tr></tfoot>`;
@@ -1539,7 +1523,7 @@ function vFuturo(){
             <div class="der chips" id="futModo"><button type="button" data-m="prod">Por fondo</button><button type="button" data-m="gan">Puesto y ganado</button></div></header>
           <div class="caja-g" id="futCaja"><div class="chips" id="futVer" style="margin-bottom:10px"></div>
           <div id="futGraf"></div><div id="futLey"></div></div></div>
-        <div class="panel"><header><h2>Cuenta a cuenta</h2><p id="futTabP"></p></header><div class="tabla-w solo-ancho"><table class="t-fut" id="futTab"></table></div><div class="fcards" id="futCards"></div></div>
+        <div class="panel"><header><h2>Cuenta a cuenta</h2><p id="futTabP"></p></header><div class="tabla-w"><table class="t-fut" id="futTab"></table></div></div>
         <div class="panel"><header><h2>¿Cuándo llegarías a…?</h2></header><div class="fila" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><label class="euros" style="width:180px"><input id="futMetaI" inputmode="decimal" value="${miles(String(F.meta))}" aria-label="Cantidad objetivo"><span>€</span></label><span id="futMeta"></span></div></div>
         <p class="nota" style="margin:0">Es una estimación. Tu histórico es lo que ha pasado hasta ahora y no garantiza lo que pasará: la rentabilidad cambia cada año y puede ser negativa. No incluye comisiones ni impuestos (en España, la ganancia de un fondo tributa cuando lo vendes).</p>
       </div>
