@@ -139,6 +139,52 @@ h3{font-size:1rem;margin:0}
 .btn-tema{min-width:38px;justify-content:center}
 @media (max-width:560px){ .medias{grid-template-columns:repeat(2,minmax(0,1fr))} .medias b{font-size:1.1rem} .medias>div:last-child:nth-child(odd){grid-column:1/-1} }
 
+/* Futuro */
+.fut{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.fut{grid-template-columns:minmax(0,1fr)} .fut>.der-f{order:-1}}
+.hitos{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;margin-top:14px}
+.hitos .kpi{padding:10px 12px}
+@media (max-width:560px){.hitos .kpi b{font-size:1.1rem}}
+.campo-f{display:grid;gap:6px}
+.campo-f label{font-weight:700}
+.campo-f .fila{display:flex;align-items:center;gap:10px}
+.campo-f input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.euros{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);padding:0 10px;min-height:42px}
+.euros:focus-within{border-color:var(--accent)}
+.euros input{border:0;background:none;width:100%;font:800 1.25rem var(--f-display);font-variant-numeric:tabular-nums;color:var(--ink);outline:none;text-align:right;padding:6px 4px}
+.euros span{color:var(--muted);font-weight:700}
+.euros.pq{min-height:34px;width:96px;flex:none}
+.euros.pq input{font:700 1rem var(--f-body)}
+.opcion{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;background:var(--surface-2)}
+.opcion header{display:flex;align-items:center;gap:8px}
+.opcion header i{width:12px;height:12px;border-radius:4px;flex:none}
+.opcion header input{flex:1;min-width:0;border:0;background:none;font:700 1rem var(--f-body);color:var(--ink);padding:2px 0}
+.opcion header input:focus{outline:2px solid var(--accent);border-radius:4px}
+.opcion header b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.opcion .quitar{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:2px 6px}
+.opcion .sub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
+.opcion .sub .euros{min-height:30px;width:84px;padding:0 6px}
+.opcion .sub .euros input{font:700 .92rem var(--f-body)}
+.reparto-barra{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface-2)}
+.reparto-barra i{display:block;height:100%}
+.gran{font:800 clamp(2rem,5vw,2.8rem)/1.05 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res-fut{display:grid;gap:4px}
+.res-fut p{margin:0;color:var(--muted)}
+.fut-svg text{font-family:var(--f-body);font-size:11px;fill:var(--muted)}
+.t-fut th,.t-fut td,.t-ap th,.t-ap td{white-space:nowrap}
+.t-ap th:first-child,.t-ap td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+.t-ap tfoot td{font-weight:800}.t-ap tfoot tr:first-child td{border-top:2px solid var(--line)}
+.t-ap tr.sub-t td{font-weight:500;color:var(--muted)}
+.t-ap .fuerte{font-weight:800}.t-ap small{font-weight:500;color:var(--muted)}.t-ap .vacio-c{color:var(--faint)}
+.t-fut th:first-child,.t-fut td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+.t-fut .pt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:0}
+.t-fut tfoot td{font-weight:800;border-top:2px solid var(--line)}
+.t-fut td.fuerte{font-weight:800}
+.t-fut small{font-weight:500;color:var(--muted)}
+.link-b{border:0;background:none;color:var(--accent);font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
+.chk-f{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;line-height:1.4}
+.chk-f input{accent-color:var(--accent);width:18px;height:18px;margin-top:1px;flex:none}
+
 /* Conclusiones */
 .ideas{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .ideas li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;line-height:1.5}
@@ -224,7 +270,7 @@ tbody tr.sel td{background:var(--accent-soft)}
       </div>
     </div>
     <nav class="tabs" id="tabs" aria-label="Secciones">
-      <a href="#resumen">Resumen</a><a href="#anios">Años</a><a href="#categorias">Categorías</a><a href="#ingresos">Ingresos</a><a href="#patrimonio">Patrimonio</a><a href="#habitos">Hábitos</a><a href="#movimientos">Movimientos</a>
+      <a href="#resumen">Resumen</a><a href="#anios">Años</a><a href="#categorias">Categorías</a><a href="#ingresos">Ingresos</a><a href="#patrimonio">Patrimonio</a><a href="#habitos">Hábitos</a><a href="#futuro">Futuro</a><a href="#movimientos">Movimientos</a>
     </nav>
   </div>
 </header>
@@ -244,6 +290,7 @@ tbody tr.sel td{background:var(--accent-soft)}
   <section class="vista" id="v-patrimonio" hidden></section>
   <section class="vista" id="v-habitos" hidden></section>
   <section class="vista" id="v-movimientos" hidden></section>
+  <section class="vista" id="v-futuro" hidden></section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -487,7 +534,7 @@ function aplicarTema(t){
 $('#btnTema').onclick = () => { const orden = ['auto', 'light', 'dark']; const t = orden[(orden.indexOf(st.tema || 'auto') + 1) % 3]; lsSet('mis-finanzas:tema', t); aplicarTema(t); };
 
 /* ═════════════ Rutas por pestaña ═════════════ */
-const TABS = ['resumen','anios','categorias','ingresos','patrimonio','habitos','movimientos'];
+const TABS = ['resumen','anios','categorias','ingresos','patrimonio','habitos','movimientos','futuro'];
 function ruta(){ const h = location.hash.slice(1); st.tab = TABS.includes(h) ? h : 'resumen'; render(); }
 addEventListener('hashchange', ruta);
 
@@ -969,6 +1016,18 @@ function vPatrimonio(){
     return { x, i, valor: e.valor, ap: e.aportado, gan: e.valor - e.aportado, r: e.aportado > 0 ? e.valor / e.aportado - 1 : null, ganY, rY: ganY !== null && (ep ? ep.valor : 0) + apY > 0 ? ganY / ((ep ? ep.valor : 0) + apY) : null };
   }).filter(Boolean);
   if (!st.invSel || !filas.some(f => f.x.id === st.invSel)) st.invSel = filas[0]?.x.id;
+  // Aportación media al mes de cada año (aportes y compras menos retiradas y ventas; sin el valor inicial)
+  const netoAp = m => m.k === 'aporte' || m.k === 'compra' ? m.imp : m.k === 'retirada' || m.k === 'venta' ? -m.imp : 0;
+  const aniosAp = [...new Set(st.M.invMovs.filter(m => !m.ini && netoAp(m)).map(m => +m.fecha.slice(0, 4)))].filter(a => a <= st.M.refY).sort();
+  const mesesDe = a => a === st.M.refY ? st.M.refM : 12;
+  const apAnio = st.M.invs.map((x, i) => ({ x, i, t: aniosAp.map(a => st.M.invMovs.filter(m => m.inv === x.id && !m.ini && +m.fecha.slice(0, 4) === a).reduce((s2, m) => s2 + netoAp(m), 0)) }))
+    .filter(f => f.t.some(Boolean) && (!f.x.archivada || f.t.some(Boolean)));
+  const celdaAp = (t, a) => t ? `<td class="n${a === y ? ' fuerte' : ''} ${t < 0 ? 'neg' : ''}" title="${fmt(t)} en ${a}">${fmt(Math.round(t / mesesDe(a)))}</td>` : `<td class="n vacio-c">—</td>`;
+  const tablaAp = aniosAp.length ? `<div class="panel"><header><h2>Lo que metes de media al mes</h2><p>En cada cuenta de ahorro, fondo y acción, por año: lo aportado y comprado menos lo retirado y vendido, dividido entre 12${aniosAp.includes(st.M.refY) ? ` (en ${st.M.refY}, entre los ${st.M.refM} meses que van)` : ''}. No cuenta el valor con el que diste de alta cada una. Pasa el ratón por una cifra para ver el total del año.</p></header>
+      <div class="tabla-w"><table class="t-ap"><thead><tr><th>Nombre</th>${aniosAp.map(a => `<th class="n${a === y ? ' fuerte' : ''}">${a}${a === st.M.refY ? '<br><small>hasta ' + MC[st.M.refM - 1].toLowerCase() + '</small>' : ''}</th>`).join('')}</tr></thead><tbody>
+      ${apAnio.map(f => `<tr><td><span class="cat-n"><span class="dot" style="background:${colorInv(f.x, f.i)}"></span>${esc(f.x.nombre)}${f.x.archivada ? ' <small class="nota" style="margin:0">(cerrada)</small>' : ''}</span></td>${f.t.map((t, k) => celdaAp(t, aniosAp[k])).join('')}</tr>`).join('')}</tbody>
+      <tfoot><tr><td>Total al mes</td>${aniosAp.map((a, k) => { const t = sum(apAnio.map(f => f.t[k])); return `<td class="n">${fmt(Math.round(t / mesesDe(a)))}</td>`; }).join('')}</tr>
+      <tr class="sub-t"><td>Total en el año</td>${aniosAp.map((a, k) => `<td class="n">${fmt(sum(apAnio.map(f => f.t[k])))}</td>`).join('')}</tr></tfoot></table></div></div>` : '';
   v.innerHTML = `
     <div class="kpis">
       <div class="kpi"><span>Patrimonio</span><b class="num">${fmt(u.total)}</b><em>a ${u.y === st.M.refY && u.m === st.M.refM ? st.M.ref.toLocaleDateString('es-ES', { day:'numeric', month:'long' }) : 'fin de ' + MESES[u.m - 1].toLowerCase()}</em></div>
@@ -996,7 +1055,8 @@ function vPatrimonio(){
       ${filas.map(f => `<tr class="clic ${st.invSel === f.x.id ? 'sel' : ''}" data-i="${f.x.id}"><td><span class="cat-n"><span class="dot" style="background:${colorInv(f.x, f.i)}"></span>${esc(f.x.nombre)}</span></td><td>${TIPOS_INV[f.x.tipo] || ''}</td><td class="n"><b>${fmt(f.valor)}</b></td><td class="n">${fmt(f.ap)}</td><td class="n ${f.gan < 0 ? 'neg' : 'pos'}">${fmtS(f.gan)}</td><td class="n ${f.r < 0 ? 'neg' : 'pos'}">${f.r === null ? '—' : pctS(f.r, 1)}</td><td class="n ${f.ganY < 0 ? 'neg' : f.ganY > 0 ? 'pos' : ''}">${f.ganY === null ? '—' : fmtS(f.ganY)}</td><td class="n">${f.rY === null ? '—' : pctS(f.rY, 1)}</td></tr>`).join('')}
       </tbody></table></div>
       <h3 style="margin-top:16px" id="invTit"></h3><div class="chart"><canvas id="cInv"></canvas></div>${leyenda([['Valor', css('--s-inv'), 1], ['Aportado', css('--muted'), 1]])}
-    </div>`;
+    </div>
+    ${tablaAp}`;
   const etq = P.map(p => MC[p.m - 1] + ' ' + String(p.y).slice(2));
   grafica('cPat', { type:'line', data:{ labels: etq, datasets: [{ label:'Cuentas', data: P.map(p => p.cuentas), borderColor: css('--s-y2'), backgroundColor: css('--s-y2') + '99', fill: true }]
     .concat(filas.map(f => ({ label: f.x.nombre, data: P.map(p => p.inv[f.x.id]?.valor ?? 0), borderColor: colorInv(f.x, f.i), backgroundColor: colorInv(f.x, f.i) + 'AA', fill: true }))) },
@@ -1114,14 +1174,245 @@ function vMovimientos(){
   aplicar();
 }
 
+/* ═════════════ Futuro: simulador con tus cuentas y fondos ═════════════ */
+const PRUDENTE = 7;   // rentabilidad prudente que se propone cuando un histórico es extremo
+function estadoFuturo(){
+  const def = { ahorro: null, anios: 20, inflacion: 2.5, partir: true, meta: 100000, prod: {}, extra: [], ctaRent: 0 };
+  const F = st.fut = st.fut || Object.assign(def, lsGet('mis-finanzas:futuro2', {}));
+  F.prod = F.prod || {}; F.extra = F.extra || []; return F;
+}
+const guardarFuturo = () => lsSet('mis-finanzas:futuro2', st.fut);
+/** Rentabilidad anual que ha tenido una inversión: encadena la de cada mes sin contar lo que aportas o retiras */
+function rentHistorica(id){
+  let prev = null, prod = 1, n = 0, desde = null;
+  st.M.pat.forEach(p => { const e = p.inv[id]; if (!e){ prev = null; return; }
+    if (prev && prev.valor > 0){ const F = e.aportado - prev.aportado, base = prev.valor + F / 2; if (base > 0){ prod *= 1 + (e.valor - prev.valor - F) / base; n++; if (!desde) desde = { y: p.y, m: p.m }; } }
+    prev = e; });
+  if (n < 6 || !(prod > 0)) return null;
+  const anual = Math.pow(prod, 12 / n) - 1;
+  // Fiable para proyectar: al menos un año de datos y una cifra razonable
+  const u = st.M.pat[st.M.pat.length - 1].inv[id]; const simple = u && u.aportado > 0 ? u.valor / u.aportado - 1 : prod - 1;
+  return { anual, total: simple, meses: n, desde, fiable: n >= 12 && anual >= -.05 && anual <= .155 };
+}
+/** Lo que sueles meter al mes en cada producto: aportado menos retirado en los últimos 12 meses */
+function aporteMedio(id){
+  const fin = st.M.refS, ini = iso(new Date(st.M.ref.getFullYear() - 1, st.M.ref.getMonth(), st.M.ref.getDate() + 1));
+  const net = st.M.invMovs.filter(x => x.inv === id && !x.ini && x.fecha >= ini && x.fecha <= fin).reduce((s, x) => s + (x.k === 'aporte' || x.k === 'compra' ? x.imp : x.k === 'retirada' || x.k === 'venta' ? -x.imp : 0), 0);
+  return Math.max(0, Math.round(net / 12 / 5) * 5);
+}
+/** Tus productos (y los que añadas) con lo que valen hoy, cuánto metes al mes y su rentabilidad */
+function productosFuturo(F){
+  const u = st.M.pat[st.M.pat.length - 1];
+  const lista = st.M.invs.filter(v => !v.archivada).map((v, i) => {
+    const h = rentHistorica(v.id), o = F.prod[v.id] || {};
+    const histR = h ? Math.round(h.anual * 1000) / 10 : null;
+    const defRent = h && h.fiable ? histR : (v.tipo === 'cuenta' ? (h ? Math.max(0, Math.min(4, histR)) : 2) : PRUDENTE);
+    return { id: v.id, nombre: v.nombre, tipo: TIPOS_INV[v.tipo] || '', color: colorInv(v, i), hoy: u && u.inv[v.id] ? u.inv[v.id].valor : 0,
+      hist: h, histR, defMes: aporteMedio(v.id), defRent, mes: o.mes ?? aporteMedio(v.id), rent: o.rent ?? defRent };
+  });
+  F.extra.forEach((x, i) => lista.push({ id: x.id, nombre: x.nombre, tipo: 'Nuevo', color: css(['--s-mag', '--s-red', '--s-per'][i % 3]), hoy: 0, hist: null, defMes: 0, defRent: PRUDENTE, mes: x.mes ?? 0, rent: x.rent ?? PRUDENTE, extra: true }));
+  return { lista, cuentasHoy: u ? u.cuentas : 0 };
+}
+/** Simulación mes a mes con interés compuesto. Lo que no repartes queda en tu cuenta (con su rentabilidad, normalmente 0). */
+function simular(F, ahorro, meses){
+  const P = productosFuturo(F), partir = F.partir !== false;
+  const items = P.lista.map(x => ({ v: partir ? x.hoy : 0, mes: x.mes, t: Math.pow(1 + (x.rent || 0) / 100, 1 / 12) - 1 }));
+  const reparto = sum(P.lista.map(x => x.mes)), restoCta = ahorro - reparto;
+  items.push({ v: partir ? P.cuentasHoy : 0, mes: restoCta, t: Math.pow(1 + (F.ctaRent || 0) / 100, 1 / 12) - 1 });
+  const C = { total: sum(items.map(x => x.v)) };
+  items.forEach(x => { x.ap = x.v; });
+  const series = P.lista.map(x => ({ id: x.id, nombre: x.nombre, color: x.color })).concat([{ id: 'cuentas', nombre: 'Tus cuentas', color: css('--s-y2') }]);
+  const foto = () => ({ por: items.map(x => x.v), apor: items.map(x => x.ap) });
+  let aport = C.total, quieto = C.total; const filas = [{ m: 0, total: C.total, aportado: C.total, quieto, ...foto() }];
+  for (let m = 1; m <= meses; m++){
+    items.forEach(x => { x.v = x.v * (1 + x.t) + x.mes; x.ap += x.mes; });
+    aport += ahorro; quieto += ahorro;
+    if (m % 12 === 0 || m === meses) filas.push({ m, total: sum(items.map(x => x.v)), aportado: aport, quieto, ...foto() });
+  }
+  return { filas, C, reparto, restoCta, P, series, final: items.map(x => x.v) };
+}
+function cuandoLlego(F, ahorro, meta){
+  if (!(meta > 0)) return null;
+  const s0 = simular(F, ahorro, 0); if (s0.C.total >= meta) return 0;
+  const fs = simular(F, ahorro, 12 * 80); // por años; afinamos al mes dentro del año
+  const k = fs.filas.findIndex(f => f.total >= meta); if (k < 0) return null;
+  for (let m = Math.max(1, fs.filas[k - 1].m + 1); m <= fs.filas[k].m; m++){ const r = simular(F, ahorro, m).filas.pop(); if (r.total >= meta) return m; }
+  return fs.filas[k].m;
+}
+const ksig = v => Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(Math.abs(v) >= 1e7 ? 0 : 1).replace('.', ',') + ' M€' : Math.abs(v) >= 1000 ? miles(String(Math.round(v / 1000))) + ' k€' : fmt(v);
+function svgFuturo(sim, anioIni, ancho, modo, ocultos){
+  ocultos = ocultos || new Set(); const porProd = modo !== 'gan';
+  const W = Math.max(300, Math.round(ancho || 760)), H = W < 500 ? 260 : 320, L = 54, R = 12, T = 14, B = 30, f = sim.filas.filter(x => x.m % 12 === 0 || x === sim.filas[sim.filas.length - 1]);
+  const vis = sim.series.map((x, i) => ({ ...x, i })).filter(x => !ocultos.has(x.id));
+  const pos = v => Math.max(0, v);
+  // Capas apiladas: la de abajo es la que más vale al final
+  const capas = vis.slice().sort((p, q) => pos(f[f.length - 1].por[q.i]) - pos(f[f.length - 1].por[p.i]));
+  const acum = []; let base = f.map(() => 0);
+  capas.forEach(c => { const tope = base.map((b0, k) => b0 + pos(f[k].por[c.i])); acum.push({ ...c, base, tope }); base = tope; });
+  const totVis = base;
+  const max = Math.max(...(porProd ? totVis : f.map(x => Math.max(x.total, x.quieto))), 1);
+  const paso = (() => { const crudo = max / 4, e = Math.pow(10, Math.floor(Math.log10(crudo))); return [1, 2, 2.5, 5, 10].map(k => k * e).find(k => k >= crudo); })();
+  const top = Math.ceil(max / paso) * paso, n = f[f.length - 1].m / 12;
+  const X = m => L + (W - L - R) * (m / 12) / Math.max(n, 1), Y = v => T + (H - T - B) * (1 - v / top);
+  const area = (arr, bas) => 'M' + arr.map((v, i) => X(f[i].m).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L') + ' L' + bas.slice().reverse().map((v, i) => X(f[f.length - 1 - i].m).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L') + ' Z';
+  const linea = arr => 'M' + arr.map((v, i) => X(f[i].m).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L');
+  let g = '';
+  for (let v = 0; v <= top + 1e-6; v += paso) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--line')}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${ksig(v)}</text>`;
+  const salto = (n > 24 ? 5 : n > 12 ? 2 : 1) * (W < 500 && n > 6 ? 2 : 1);
+  f.forEach(x => { const a = x.m / 12, ultimo = x === f[f.length - 1];
+    if ((a % salto === 0 && (ultimo || (n - a) >= salto * .6)) || ultimo) g += `<text x="${X(x.m)}" y="${H - 10}" text-anchor="${a === 0 ? 'start' : ultimo ? 'end' : 'middle'}">${a === 0 ? 'Hoy' : anioIni + Math.round(a)}</text>`; });
+  const cuando = x => x.m === 0 ? 'Hoy' : 'En ' + (x.m / 12) + (x.m === 12 ? ' año' : ' años') + ' (' + (anioIni + x.m / 12) + ')';
+  const zona = (x, i, tip) => { const x0 = i ? (X(f[i - 1].m) + X(x.m)) / 2 : L, x1 = i < f.length - 1 ? (X(x.m) + X(f[i + 1].m)) / 2 : W - R;
+    return `<rect x="${x0}" y="${T}" width="${Math.max(1, x1 - x0)}" height="${H - T - B}" fill="transparent" data-tip="${tip.replace(/"/g, '&quot;')}"/>`; };
+  const sur = css('--surface');
+  if (porProd){
+    const zonas = f.map((x, i) => zona(x, i, `<b>${cuando(x)}</b>` + capas.slice().reverse().map(c => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c.color};margin-right:5px"></i>${esc(c.nombre)}: ${fmt(x.por[c.i])}`).join('') + `<br><b>${vis.length < sim.series.length ? 'Total de lo que ves' : 'Total'}: ${fmt(totVis[i])}</b>`)).join('');
+    const ult = f.length - 1;
+    return `<svg class="fut-svg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block" role="img" aria-label="Cómo crecería cada cuenta y fondo">${g}
+      ${acum.map(c => `<path d="${area(c.tope, c.base)}" fill="${c.color}" fill-opacity=".78" stroke="${sur}" stroke-width="1.5" stroke-linejoin="round"/>`).join('')}
+      ${vis.length ? `<path d="${linea(totVis)}" fill="none" stroke="${css('--ink')}" stroke-width="2"/><circle cx="${X(f[ult].m)}" cy="${Y(totVis[ult])}" r="4.5" fill="${css('--ink')}" stroke="${sur}" stroke-width="2"/>` : `<text x="${(L + W - R) / 2}" y="${(T + H - B) / 2}" text-anchor="middle">Marca algún producto para verlo</text>`}
+      ${zonas}</svg>`;
+  }
+  const cero = f.map(() => 0), ap = f.map(x => x.aportado), tt = f.map(x => x.total);
+  const cAp = css('--s-ing'), cGan = css('--s-aho'), u = f[f.length - 1];
+  const zonas = f.map((x, i) => zona(x, i, `<b>${cuando(x)}</b><br>Tendrías ${fmt(x.total)}<br>Puesto por ti: ${fmt(x.aportado)}<br>Ganado: ${fmt(x.total - x.aportado)}<br>Sin invertir: ${fmt(x.quieto)}`)).join('');
+  return `<svg class="fut-svg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block" role="img" aria-label="Cómo crecería tu dinero">${g}
+    <path d="${area(ap, cero)}" fill="${cAp}" fill-opacity=".55"/><path d="${area(tt, ap)}" fill="${cGan}" fill-opacity=".6"/>
+    <path d="${linea(tt)}" fill="none" stroke="${cGan}" stroke-width="2.5"/>
+    <path d="${linea(f.map(x => x.quieto))}" fill="none" stroke="${css('--ink')}" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <circle cx="${X(u.m)}" cy="${Y(u.total)}" r="4.5" fill="${cGan}" stroke="${sur}" stroke-width="2"/>
+    ${zonas}</svg>`;
+}
+function vFuturo(){
+  const F = estadoFuturo(); const v = $('#v-futuro');
+  const MD = mediasAnio(st.M.refY) || mediasAnio(st.M.refY - 1);
+  const media = MD ? Math.max(0, Math.round(MD.a)) : 0;
+  const ah = () => F.ahorro === null || F.ahorro === undefined ? media : F.ahorro;
+  const anioIni = st.M.refY;
+  const num = x => { const n = Number(String(x).replace(/\./g, '').replace(',', '.')); return isFinite(n) ? n : 0; };
+  const P0 = productosFuturo(F);
+  const extremo = r => r > 10 || r < 0;
+  const filaProd = x => `<div class="opcion" data-p="${x.id}">
+      <header><i style="background:${x.color}"></i>${x.extra ? `<input value="${esc(x.nombre)}" data-k="nombre" aria-label="Nombre">` : `<b style="flex:1;font-variant-numeric:normal">${esc(x.nombre)}</b>`}<span class="chip neu">${esc(x.tipo)}</span>${x.extra ? '<button type="button" class="quitar" data-quitar aria-label="Quitar">✕</button>' : ''}</header>
+      ${x.extra ? '' : `<div class="sub">Vale hoy <b style="color:var(--ink)">${fmt(x.hoy)}</b></div>`}
+      <div class="sub">Al mes <label class="euros"><input inputmode="decimal" value="${miles(String(Math.round(x.mes)))}" data-k="mes" aria-label="Lo que metes al mes en ${esc(x.nombre)}"><span>€</span></label>
+        ${x.extra ? '' : `<span>${x.defMes ? 'sueles meter ' + fmt(x.defMes) : 'no has metido nada en el último año'}</span>`}</div>
+      <div class="sub">Rentabilidad al año <label class="euros"><input inputmode="decimal" value="${String(x.rent).replace('.', ',')}" data-k="rent" aria-label="Rentabilidad anual de ${esc(x.nombre)}"><span>%</span></label>
+        <span>${!x.hist ? (x.extra ? 'pon la que esperas' : 'aún no hay historial suficiente') : x.hist.meses < 12
+          ? `tu histórico: <b style="color:var(--ink)">${pctS(x.hist.total, 1)}</b> sobre lo aportado en ${x.hist.meses} meses (poco tiempo para saberlo)`
+          : `tu histórico: <b style="color:var(--ink)">${pctS(x.hist.anual, 1)}</b> al año desde ${MC[x.hist.desde.m - 1].toLowerCase()} ${x.hist.desde.y}${x.hist.fiable ? '' : ' (demasiado extremo para proyectarlo)'}`}</span></div>
+      <div class="sub" data-aviso ${extremo(x.rent) ? '' : 'hidden'}><span class="chip aviso-c">! ${x.rent > 10 ? 'Muy optimista' : 'Negativa'} para tantos años</span><button type="button" class="btn" data-prudente style="min-height:28px;padding:2px 8px;font-size:.82rem">Usar ${PRUDENTE} %</button></div>
+      ${x.hist && Math.abs(x.rent - x.histR) > .05 ? `<div class="sub"><button type="button" class="link-b" data-hist>Usar tu histórico (${pctS(x.histR / 100, 1)} al año)</button></div>` : ''}
+    </div>`;
+  const pinta = () => {
+    const AH = ah(); $('#futMedia').hidden = F.ahorro === null || F.ahorro === undefined;
+    const sim = simular(F, AH, F.anios * 12), u = sim.filas[sim.filas.length - 1];
+    const gan = u.total - u.aportado, real = u.total / Math.pow(1 + F.inflacion / 100, F.anios);
+    const mMeta = cuandoLlego(F, AH, F.meta);
+    const fechaMeta = mMeta === null ? null : new Date(st.M.ref.getFullYear(), st.M.ref.getMonth() + mMeta, 1);
+    $('#futRes').innerHTML = `<div class="res-fut"><p>En <b>${F.anios} ${F.anios === 1 ? 'año' : 'años'}</b> (${anioIni + F.anios}) tendrías</p><div class="gran">${fmt(u.total)}</div>
+      <p>Pones tú <b>${fmt(u.aportado)}</b>${sim.C.total ? ` (${fmt(sim.C.total)} que ya tienes y ${fmt(u.aportado - sim.C.total)} que ahorrarás)` : ''} y tu dinero gana <b class="${gan < 0 ? 'neg' : 'pos'}">${fmtS(gan)}</b>.</p>
+      <p>Si no lo invirtieras y lo dejaras todo en la cuenta tendrías ${fmt(u.quieto)}: ${u.total >= u.quieto ? 'invertir te da <b>' + fmt(u.total - u.quieto) + '</b> más' : 'con estas rentabilidades tendrías <b>' + fmt(u.quieto - u.total) + '</b> menos'}.</p>
+      <p>En euros de hoy, con un ${String(F.inflacion).replace('.', ',')} % de inflación al año, equivale a <b>${fmt(real)}</b>.</p></div>
+      <div class="hitos" style="--n:${[5, 10, 20, 30].filter(a => a <= Math.max(F.anios, 5)).length}">${[5, 10, 20, 30].filter(a => a <= Math.max(F.anios, 5)).map(a => { const r = simular(F, AH, a * 12).filas.pop(); return `<div class="kpi"><span>En ${a} años</span><b class="num">${ksig(r.total)}</b><em>${anioIni + a}</em></div>`; }).join('')}</div>`;
+    // Gráfica: por producto (puedes quitar y poner) o lo que pones/lo que gana
+    const modo = F.modoGraf === 'gan' ? 'gan' : 'prod', ocu = new Set((F.ocultos || []).filter(id => sim.series.some(x => x.id === id)));
+    v.querySelectorAll('#futModo button').forEach(bt => bt.setAttribute('aria-pressed', bt.dataset.m === modo));
+    $('#futVer').hidden = modo !== 'prod';
+    $('#futVer').innerHTML = sim.series.map(x => `<button type="button" data-id="${x.id}" aria-pressed="${!ocu.has(x.id)}" style="${ocu.has(x.id) ? 'opacity:.55' : ''}"><i style="width:10px;height:10px;border-radius:3px;background:${ocu.has(x.id) ? 'transparent' : x.color};border:2px solid ${x.color}"></i>${esc(x.nombre)}</button>`).join('')
+      + `<button type="button" data-todos>${ocu.size ? 'Ver todos' : 'Quitar todos'}</button>`;
+    $('#futVer').querySelectorAll('button[data-id]').forEach(bt => bt.onclick = () => { const id = bt.dataset.id; ocu.has(id) ? ocu.delete(id) : ocu.add(id); F.ocultos = [...ocu]; pinta(); });
+    $('#futVer').querySelector('[data-todos]').onclick = () => { F.ocultos = ocu.size ? [] : sim.series.map(x => x.id); pinta(); };
+    $('#futGraf').innerHTML = svgFuturo(sim, anioIni, $('#futGraf').clientWidth, modo, ocu); conTip($('#futGraf'));
+    $('#futLey').innerHTML = modo === 'prod' ? '<p class="nota" style="margin:6px 0 0">Toca un nombre de arriba para quitarlo o ponerlo. La línea es el total de lo que ves.</p>'
+      : leyenda([['Lo que pones tú', css('--s-ing')], ['Lo que gana tu dinero', css('--s-aho')], ['Si lo dejas en la cuenta', css('--ink'), 1]]);
+    // Tabla cuenta a cuenta
+    const hitosT = [...new Set([5, 10, 20, 30].filter(a => a < F.anios).concat([F.anios]))];
+    const fila = a => sim.filas.find(x => x.m === a * 12) || u;
+    const rents = sim.P.lista.map(x => x.rent).concat([F.ctaRent || 0]), mesesP = sim.P.lista.map(x => x.mes).concat([sim.restoCta]);
+    const filasT = sim.series.map((x, i) => { const fin = u.por[i], ap = u.apor[i];
+      return `<tr style="${ocu.has(x.id) && modo === 'prod' ? 'opacity:.5' : ''}"><td><i class="pt" style="background:${x.color}"></i>${esc(x.nombre)}</td><td class="n">${fmt(sim.filas[0].por[i])}</td><td class="n">${fmt(mesesP[i])}</td><td class="n">${String(Math.round(rents[i] * 10) / 10).replace('.', ',')} %</td>
+        ${hitosT.map(a => `<td class="n${a === F.anios ? ' fuerte' : ''}">${fmt(fila(a).por[i])}</td>`).join('')}<td class="n">${fmt(ap)}</td><td class="n ${fin - ap < 0 ? 'neg' : 'pos'}">${fmtS(fin - ap)}</td></tr>`; }).join('');
+    $('#futTabP').textContent = `Cuánto tendrías en cada una con lo que metes al mes y su rentabilidad. "Pones tú" es lo que tiene hoy más lo que meterás en ${F.anios} ${F.anios === 1 ? 'año' : 'años'}.`;
+    $('#futTab').innerHTML = `<thead><tr><th>Cuenta o fondo</th><th class="n">Hoy</th><th class="n">Al mes</th><th class="n">Rentab.</th>${hitosT.map(a => `<th class="n">En ${a} ${a === 1 ? 'año' : 'años'}<br><small>${anioIni + a}</small></th>`).join('')}<th class="n">Pones tú</th><th class="n">Gana</th></tr></thead>
+      <tbody>${filasT}</tbody><tfoot><tr><td>Total</td><td class="n">${fmt(sim.C.total)}</td><td class="n">${fmt(AH)}</td><td></td>${hitosT.map(a => `<td class="n">${fmt(fila(a).total)}</td>`).join('')}<td class="n">${fmt(u.aportado)}</td><td class="n ${gan < 0 ? 'neg' : 'pos'}">${fmtS(gan)}</td></tr></tfoot>`;
+    $('#futMeta').innerHTML = mMeta === null ? 'Con estos números no llegarías en 80 años.' : mMeta === 0 ? '¡Ya lo tienes!' : `Llegarías en <b>${Math.floor(mMeta / 12) ? Math.floor(mMeta / 12) + (Math.floor(mMeta / 12) === 1 ? ' año' : ' años') : ''}${Math.floor(mMeta / 12) && mMeta % 12 ? ' y ' : ''}${mMeta % 12 ? (mMeta % 12) + (mMeta % 12 === 1 ? ' mes' : ' meses') : ''}</b>, hacia ${MESES[fechaMeta.getMonth()].toLowerCase()} de ${fechaMeta.getFullYear()}.`;
+    // Reparto de lo que ahorras
+    const P = sim.P, partes = P.lista.filter(x => x.mes > 0).map(x => [x.nombre, x.mes, x.color]);
+    if (sim.restoCta > 0) partes.push(['Tus cuentas', sim.restoCta, css('--s-y2')]);
+    const totB = sum(partes.map(x => x[1])) || 1;
+    $('#futBarra').innerHTML = partes.map(([t, x, c]) => `<i style="width:${x / totB * 100}%;background:${c}" title="${esc(t)}: ${fmt(x)}"></i>`).join('');
+    $('#futRep').innerHTML = sim.restoCta >= 0
+      ? `Repartes <b>${fmt(sim.reparto)}</b> al mes en tus productos y <b>${fmt(sim.restoCta)}</b> se quedan en tus cuentas.`
+      : `Repartes <b>${fmt(sim.reparto)}</b> al mes, <b class="neg">${fmt(-sim.restoCta)} más de lo que ahorras</b>: esa diferencia saldría de tus cuentas cada mes.`;
+    $('#futCtaMes').textContent = fmt(sim.restoCta) + ' al mes';
+    $('#futIni').innerHTML = sim.C.total ? 'Empiezas con <b>' + fmt(sim.C.total) + '</b>: ' + fmt(P.cuentasHoy) + ' en tus cuentas y ' + fmt(sim.C.total - P.cuentasHoy) + ' en tus ahorros e inversiones.' : '';
+    v.querySelectorAll('.opcion[data-p]').forEach(div => { const x = P.lista.find(z => z.id === div.dataset.p); const av = div.querySelector('[data-aviso]'); if (x && av){ av.hidden = !extremo(x.rent); av.querySelector('.chip').textContent = '! ' + (x.rent > 10 ? 'Muy optimista' : 'Negativa') + ' para tantos años'; } });
+    guardarFuturo();
+  };
+  v.innerHTML = `<div class="panel"><header><h2>¿Cuánto tendrás en el futuro?</h2><p>Parte de lo que ahorras de media al mes y de tus cuentas y fondos de verdad. Decide cuánto metes en cada uno y qué rentabilidad esperas, y mira cómo crecería con el interés compuesto.</p></header></div>
+    <div class="fut">
+      <div class="panel" style="display:grid;gap:16px">
+        <div class="campo-f"><label for="futAh">Lo que ahorras al mes</label>
+          <div class="euros"><input id="futAh" inputmode="decimal" value="${miles(String(Math.round(ah())))}"><span>€</span></div>
+          <div class="fila"><input type="range" id="futAhR" min="0" max="${Math.max(3000, Math.ceil(media * 2.5 / 100) * 100)}" step="25" value="${ah()}" aria-label="Ahorro al mes"><button type="button" class="btn" id="futMedia" style="min-height:32px;padding:3px 10px">Volver a tu media (${fmt(media)})</button></div>
+          <p class="nota" style="margin:0">${MD ? `Tu media de ${MD.meses.length === 12 ? '' : 'los ' + MD.n + ' meses de '}${anioIni} es de ${fmt(media)} al mes.` : ''}</p></div>
+        <div class="campo-f"><label>Dónde lo metes cada mes</label><div class="reparto-barra" id="futBarra"></div><p class="nota" id="futRep" style="margin:0"></p>
+          <div style="display:grid;gap:8px">${P0.lista.map(filaProd).join('')}
+            <div class="opcion"><header><i style="background:${css('--s-y2')}"></i><b style="flex:1">Tus cuentas</b><span class="chip neu">Cuenta corriente</span></header>
+              <div class="sub">Vale hoy <b style="color:var(--ink)">${fmt(P0.cuentasHoy)}</b></div>
+              <div class="sub">Al mes <b style="color:var(--ink)" id="futCtaMes"></b><span>lo que no repartes en lo demás</span></div>
+              <div class="sub">Rentabilidad al año <label class="euros"><input inputmode="decimal" id="futCtaR" value="${String(F.ctaRent || 0).replace('.', ',')}" aria-label="Rentabilidad de tus cuentas"><span>%</span></label></div></div>
+          </div>
+          <button type="button" class="btn" id="futAdd" style="justify-self:start">+ Añadir un fondo nuevo</button></div>
+        <div class="campo-f"><label for="futAn">Durante <span id="futAnT">${F.anios}</span> años</label><input type="range" id="futAn" min="1" max="40" value="${F.anios}"></div>
+        <label class="chk-f"><input type="checkbox" id="futPartir" ${F.partir !== false ? 'checked' : ''}><span>Partir de lo que ya tienes en cada cuenta y fondo<br><small class="nota" id="futIni"></small></span></label>
+        <div class="campo-f"><label>Inflación al año</label><div class="fila"><label class="euros pq"><input id="futInf" inputmode="decimal" value="${String(F.inflacion).replace('.', ',')}"><span>%</span></label><span class="nota" style="margin:0">Para calcular cuánto valdría en euros de hoy.</span></div></div>
+        <button type="button" class="btn" id="futReset" style="justify-self:start">Volver a los valores de partida</button>
+      </div>
+      <div class="der-f" style="display:grid;gap:18px;min-width:0">
+        <div class="panel" id="futRes"></div>
+        <div class="panel"><header><h2>Cómo crecería</h2><p>Pasa el dedo o el ratón por la gráfica para ver cada año.</p>
+            <div class="der chips" id="futModo"><button type="button" data-m="prod">Por cuenta y fondo</button><button type="button" data-m="gan">Lo que pones y lo que gana</button></div></header>
+          <div class="chips" id="futVer" style="margin-bottom:10px"></div>
+          <div id="futGraf"></div><div id="futLey"></div></div>
+        <div class="panel"><header><h2>Cuenta a cuenta</h2><p id="futTabP"></p></header><div class="tabla-w"><table class="t-fut" id="futTab"></table></div></div>
+        <div class="panel"><header><h2>¿Cuándo llegarías a…?</h2></header><div class="fila" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><label class="euros" style="width:180px"><input id="futMetaI" inputmode="decimal" value="${miles(String(F.meta))}" aria-label="Cantidad objetivo"><span>€</span></label><span id="futMeta"></span></div></div>
+        <p class="nota" style="margin:0">Es una estimación. Tu histórico es lo que ha pasado hasta ahora y no garantiza lo que pasará: la rentabilidad cambia cada año y puede ser negativa. No incluye comisiones ni impuestos (en España, la ganancia de un fondo tributa cuando lo vendes).</p>
+      </div>
+    </div>`;
+  $('#futAh').oninput = e => { F.ahorro = Math.max(0, num(e.target.value)); $('#futAhR').value = F.ahorro; pinta(); };
+  $('#futAhR').oninput = e => { F.ahorro = +e.target.value; $('#futAh').value = miles(String(F.ahorro)); pinta(); };
+  $('#futMedia').onclick = () => { F.ahorro = null; $('#futAh').value = miles(String(media)); $('#futAhR').value = media; pinta(); };
+  $('#futAn').oninput = e => { F.anios = +e.target.value; $('#futAnT').textContent = F.anios; pinta(); };
+  $('#futPartir').onchange = e => { F.partir = e.target.checked; pinta(); };
+  $('#futInf').oninput = e => { F.inflacion = num(e.target.value); pinta(); };
+  $('#futMetaI').oninput = e => { F.meta = num(e.target.value); pinta(); };
+  $('#futCtaR').oninput = e => { F.ctaRent = num(e.target.value); pinta(); };
+  $('#futAdd').onclick = () => { F.extra.push({ id: 'n' + Date.now(), nombre: 'Fondo nuevo', mes: 0, rent: PRUDENTE }); vFuturo(); };
+  $('#futReset').onclick = () => { Object.assign(F, { ahorro: null, anios: 20, inflacion: 2.5, partir: true, prod: {}, extra: [], ctaRent: 0, ocultos: [], modoGraf: 'prod' }); vFuturo(); };
+  v.querySelectorAll('.opcion[data-p]').forEach(div => {
+    const id = div.dataset.p, ext = F.extra.find(x => x.id === id), dest = () => ext || (F.prod[id] = F.prod[id] || {});
+    div.querySelectorAll('[data-k]').forEach(inp => inp.oninput = () => { const k = inp.dataset.k; dest()[k] = k === 'nombre' ? inp.value : num(inp.value); pinta(); });
+    const pr = div.querySelector('[data-prudente]'); if (pr) pr.onclick = () => { dest().rent = PRUDENTE; vFuturo(); };
+    const hi = div.querySelector('[data-hist]'); if (hi) hi.onclick = () => { const x = productosFuturo(F).lista.find(z => z.id === id); dest().rent = x.histR; vFuturo(); };
+    const q = div.querySelector('[data-quitar]'); if (q) q.onclick = () => { F.extra = F.extra.filter(x => x.id !== id); vFuturo(); };
+  });
+  v.querySelectorAll('#futModo button').forEach(bt => bt.onclick = () => { F.modoGraf = bt.dataset.m; pinta(); });
+  st._pintaFut = pinta;
+  pinta();
+}
+// Al girar el móvil o cambiar el tamaño de la ventana, la gráfica del futuro se ajusta
+let tFut; addEventListener('resize', () => { clearTimeout(tFut); tFut = setTimeout(() => { if (st.tab === 'futuro' && st._pintaFut) st._pintaFut(); }, 200); });
+
 /* ═════════════ Pintar y arrancar ═════════════ */
 function render(){
   if (!st.M) return;
   st._fa = null;
   document.querySelectorAll('nav.tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + st.tab ? 'page' : 'false'));
   TABS.forEach(t => $('#v-' + t).hidden = t !== st.tab);
-  ({ resumen: vResumen, anios: vAnios, categorias: vCategorias, ingresos: vIngresos, patrimonio: vPatrimonio, habitos: vHabitos, movimientos: vMovimientos })[st.tab]();
-  $('#selAnio').disabled = st.tab === 'anios';
+  ({ resumen: vResumen, anios: vAnios, categorias: vCategorias, ingresos: vIngresos, patrimonio: vPatrimonio, habitos: vHabitos, movimientos: vMovimientos, futuro: vFuturo })[st.tab]();
+  $('#selAnio').disabled = st.tab === 'anios' || st.tab === 'futuro';
 }
 // Volver a pintar al cambiar el tema claro u oscuro
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => render());
