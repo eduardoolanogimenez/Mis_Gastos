@@ -167,6 +167,48 @@ h3{font-size:1rem;margin:0}
 .opcion .sub .euros input{font:700 .92rem var(--f-body)}
 .reparto-barra{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface-2)}
 .reparto-barra i{display:block;height:100%}
+.campos2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.campo2{display:grid;gap:4px;align-content:start}
+.campo2 .et{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.opcion .campo2 .euros{width:100%;min-height:38px;padding:0 8px}
+.campo2 small{font-size:.78rem;color:var(--muted);min-height:1em}
+.campo2 small .link-b{font-size:.78rem}
+.fcards{display:none;gap:10px}
+.fcard{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface-2)}
+.fcard header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fcard header i{width:11px;height:11px;border-radius:3px;flex:none}
+.fcard header b{flex:1}
+.fcard header span{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.fcard .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+.fcard .fgrid span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+.fcard .fgrid b{font-variant-numeric:tabular-nums;font-size:.92rem;white-space:nowrap}
+.fcard .fgrid .fin b{font-weight:800;font-size:1rem}
+.fcard.total{background:var(--surface);border-width:2px;border-color:var(--ink)}
+@media (max-width:640px){.solo-ancho{display:none}.fcards{display:grid}
+  .hitos .kpi{padding:9px 10px}.hitos .kpi>span{font-size:.64rem;letter-spacing:.04em;white-space:nowrap}.hitos .kpi b{font-size:1.25rem}
+  #futModo button{padding:5px 10px}}
+.btn-grande{position:absolute;top:-4px;right:-2px;z-index:2;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;opacity:.9}
+.btn-grande:hover{color:var(--ink);border-color:var(--ink)}
+.caja-g{position:relative}.caja-g>.btn-grande{top:0;right:0}#futVer{padding-right:44px}.fs #futVer{padding-right:0}
+.campo2 .euros input{font:700 .95rem var(--f-body)}
+.fs{position:fixed;inset:0;z-index:1000;background:var(--surface);display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-sizing:border-box}
+.fs.girada{inset:auto;top:0;left:0;transform-origin:top left;transform:rotate(90deg) translateY(-100%)}
+.fs>header{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fs>header b{flex:1;font:800 1.05rem var(--f-display);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-cuerpo{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.fs-cuerpo>.chart{flex:1;height:auto!important;min-height:0}
+.fs-cuerpo>.caja-g{flex:1;display:flex;flex-direction:column;min-height:0}
+.fs #futGraf{flex:1;min-height:0}.fs #futGraf svg{max-width:none!important;height:100%}
+.fs .btn-grande{display:none}
+html.con-fs,html.con-fs body{overflow:hidden}
+.cuadre{position:sticky;bottom:8px;z-index:3;border-radius:12px;padding:10px 12px;background:var(--surface);border:2px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.cuadre.ok{border-color:var(--accent)}.cuadre.mal{border-color:var(--warn)}
+.cuadre .cas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cuadre .cas span{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.cuadre .cas b{font:800 1.05rem var(--f-body);font-variant-numeric:tabular-nums}
+.cuadre p{margin:6px 0 0;font-size:.84rem;color:var(--muted)}
+.chip.ok-c{background:var(--accent-soft);color:var(--accent)}
+.btn.mini{min-height:30px;padding:3px 10px;font-size:.84rem}
 .gran{font:800 clamp(2rem,5vw,2.8rem)/1.05 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .res-fut{display:grid;gap:4px}
 .res-fut p{margin:0;color:var(--muted)}
@@ -219,6 +261,13 @@ tbody tr.sel td{background:var(--accent-soft)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;cursor:pointer;font-size:.88rem;display:inline-flex;gap:6px;align-items:center}
 .chips button[aria-pressed="true"]{border-color:var(--ink);font-weight:700;background:var(--surface-2)}
+.sel-cats{display:grid;gap:10px}
+.grupo-cats{padding-top:10px;border-top:1px dashed var(--line)}
+.chips button.chip-grupo{font-weight:800;border-width:2px;border-color:var(--ink);background:var(--surface-2)}
+.chips button.chip-grupo[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.chips button.chip-grupo[aria-pressed="mixed"]{background:var(--accent-soft)}
+.chips button.chip-grupo small{font-weight:600;opacity:.75}
+.chips button.link-chip{border-style:dashed;color:var(--muted)}
 .chips button.fijo{border-color:var(--accent);background:var(--accent-soft)}
 
 /* Flujo (sankey) */
@@ -485,14 +534,14 @@ function ejemplo(){
 }
 
 /* ═════════════ Estado y carga ═════════════ */
-const st = { M: null, A: null, y: null, cta: '', tab: 'resumen', catSel: '__todo', invSel: null, origen: 'ejemplo', movQ: '', movLim: 150, ord: {} };
+const st = { M: null, A: null, y: null, cta: '', tab: 'resumen', catsSel: new Set(), catModo: 'suma', invSel: null, origen: 'ejemplo', movQ: '', movLim: 150, ord: {} };
 const charts = {};
 function cargarDatos(D, origen){
   if (!D || D.app !== 'mis-gastos' || !Array.isArray(D.movs)) throw new Error('Este archivo no parece una copia de la app Mis gastos. Guárdala desde la app: Ajustes → Copia de seguridad → Guardar copia.');
   st.M = construir(D); st.origen = origen; st.cta = '';
   st.A = agregados(st.M, '');
   st.y = st.M.anios.includes(st.M.refY) ? st.M.refY : st.M.anios[st.M.anios.length - 1] || st.M.refY;
-  st.catSel = '__todo'; st.invSel = null;
+  st.catsSel = new Set(); st.invSel = null;
   $('#avisoEj').hidden = origen !== 'ejemplo'; $('#avisoErr').hidden = true;
   $('#btnApp').hidden = origen !== 'app';
   const f = st.M.ref.toLocaleDateString('es-ES', { day:'numeric', month:'long', year:'numeric' });
@@ -612,7 +661,8 @@ function grafica(id, cfg){
   o.interaction = o.interaction || { mode: 'index', intersect: false };
   o.plugins = Object.assign({ legend: { display: false } }, o.plugins || {});
   o.plugins.tooltip = Object.assign({ backgroundColor: K.ink, titleColor: K.surface, bodyColor: K.surface, padding: 10, boxPadding: 4, usePointStyle: true,
-    callbacks: { label: c => ' ' + (c.dataset.label ? c.dataset.label + ': ' : '') + (c.raw === null || c.raw === undefined ? '—' : (cfg._pct ? pct(c.raw, 1) : fmt(c.raw))) } }, o.plugins.tooltip || {});
+    callbacks: {} }, o.plugins.tooltip || {});
+  o.plugins.tooltip.callbacks = Object.assign({ label: c => ' ' + (c.dataset.label ? c.dataset.label + ': ' : '') + (c.raw === null || c.raw === undefined ? '—' : (cfg._pct ? pct(c.raw, 1) : fmt(c.raw))) }, o.plugins.tooltip.callbacks);
   if (cfg.type !== 'doughnut' && cfg.type !== 'pie'){
     o.scales = o.scales || {};
     o.scales.x = Object.assign({ grid: { display: false }, ticks: { color: K.muted, maxRotation: 0, autoSkipPadding: 8 }, border: { color: K.line } }, o.scales.x || {});
@@ -628,6 +678,7 @@ function grafica(id, cfg){
     if (cfg.type === 'line' || d.type === 'line'){ d.borderWidth = d.borderWidth ?? 2; d.pointRadius = d.pointRadius ?? 0; d.pointHoverRadius = 5; d.tension = d.tension ?? .25; d.spanGaps = false; }
   });
   charts[id] = new Chart(el, cfg);
+  if (el.parentElement && el.parentElement.classList.contains('chart')) ponBotonGrande(el.parentElement);
   // Botones de zoom: alejar, acercar, ver entera (doble clic también la deja entera)
   const box = el.parentElement;
   if (conZoom && box && box.classList.contains('chart')){
@@ -647,12 +698,74 @@ function sparkline(vals, color, w = 90, h = 24){
 }
 /* Tooltip propio (mapas de calor, flujo) */
 const tip = $('#tip');
+function ponTip(html, cx, cy, d){
+  tip.innerHTML = html; tip.hidden = false;
+  const g = tip.closest('.fs.girada'); // girada 90°: pasamos el punto de la pantalla a las coordenadas de la vista girada
+  const [x, y, ancho] = g ? [cy, innerWidth - cx, g.offsetWidth] : [cx, cy, innerWidth];
+  tip.style.left = Math.max(4, Math.min(x + d, ancho - tip.offsetWidth - 8)) + 'px'; tip.style.top = (y + d) + 'px';
+}
 function conTip(root){
   root.querySelectorAll('[data-tip]').forEach(el => {
-    el.addEventListener('mousemove', e => { tip.innerHTML = el.dataset.tip; tip.hidden = false; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+    el.addEventListener('mousemove', e => ponTip(el.dataset.tip, e.clientX, e.clientY, 14));
     el.addEventListener('mouseleave', () => tip.hidden = true);
-    el.addEventListener('click', e => { tip.innerHTML = el.dataset.tip; tip.hidden = false; tip.style.left = Math.min(e.clientX + 10, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 10) + 'px'; });
+    el.addEventListener('click', e => ponTip(el.dataset.tip, e.clientX, e.clientY, 10));
   });
+}
+/* ═════════════ Gráficas en pantalla completa (y giradas en el móvil) ═════════════ */
+const FS = {};
+function tituloGraf(caja){
+  const h = caja.previousElementSibling;
+  if (h && /^H[23]$/.test(h.tagName)) return h.textContent;
+  const p = caja.closest('.panel'); return (p && p.querySelector('h2')?.textContent) || 'Gráfica';
+}
+function ponBotonGrande(caja, alCambiar){
+  if (!caja || caja.querySelector(':scope > .btn-grande')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-grande'; b.title = 'Ver en pantalla completa'; b.setAttribute('aria-label', 'Ver en pantalla completa');
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  b.onclick = e => { e.stopPropagation(); abrirGrande(caja, alCambiar); };
+  caja.appendChild(b);
+}
+function abrirGrande(caja, alCambiar){
+  cerrarGrande();
+  const titulo = tituloGraf(caja);
+  const fs = document.createElement('div'); fs.className = 'fs'; fs.setAttribute('role', 'dialog'); fs.setAttribute('aria-label', titulo);
+  fs.innerHTML = `<header><b>${esc(titulo)}</b>${matchMedia('(pointer:coarse)').matches ? '<button type="button" class="btn mini" data-girar>⟳ Girar</button>' : ''}<button type="button" class="btn mini" data-cerrar aria-label="Cerrar">✕ Cerrar</button></header><div class="fs-cuerpo"></div>`;
+  document.body.appendChild(fs); document.documentElement.classList.add('con-fs');
+  const sitio = document.createComment('grafica'); caja.parentNode.insertBefore(sitio, caja);
+  const leyP = caja.closest('.panel') && [...caja.closest('.panel').querySelectorAll('.leyenda')].find(l => !caja.contains(l));
+  const leyO = caja.nextElementSibling && caja.nextElementSibling.classList.contains('leyenda') ? caja.nextElementSibling : leyP;
+  const ley = leyO ? leyO.cloneNode(true) : null;
+  fs.querySelector('.fs-cuerpo').appendChild(caja); if (ley) fs.querySelector('.fs-cuerpo').appendChild(ley);
+  fs.appendChild(tip); tip.hidden = true;
+  const relayout = () => requestAnimationFrame(() => { if (alCambiar) alCambiar(); const cv = caja.querySelector('canvas'); const ch = cv && Object.values(charts).find(c => c && c.canvas === cv); if (ch && ch.resize) ch.resize(); });
+  const vertical = () => innerHeight > innerWidth;
+  const girar = on => { fs.classList.toggle('girada', on); fs.style.width = on ? innerHeight + 'px' : ''; fs.style.height = on ? innerWidth + 'px' : ''; relayout(); };
+  Object.assign(FS, { fs, caja, sitio, alCambiar, girar, relayout,
+    onResize: () => { if (fs.classList.contains('girada') && !vertical()) girar(false); else if (fs.classList.contains('girada')) girar(true); else relayout(); },
+    onKey: e => { if (e.key === 'Escape') cerrarGrande(); },
+    onFs: () => { if (!document.fullscreenElement && FS.enFs) cerrarGrande(); } });
+  addEventListener('resize', FS.onResize); addEventListener('keydown', FS.onKey); document.addEventListener('fullscreenchange', FS.onFs);
+  fs.querySelector('[data-cerrar]').onclick = cerrarGrande;
+  if (fs.querySelector('[data-girar]')) fs.querySelector('[data-girar]').onclick = () => {
+    // Si el móvil deja bloquear la orientación, la cambiamos de verdad; si no, giramos la vista
+    if (FS.enFs && screen.orientation && screen.orientation.lock){ const quiero = vertical() ? 'landscape' : 'portrait'; screen.orientation.lock(quiero).catch(() => girar(!fs.classList.contains('girada'))); }
+    else girar(!fs.classList.contains('girada'));
+  };
+  const movil = matchMedia('(pointer:coarse)').matches;
+  const pide = fs.requestFullscreen ? fs.requestFullscreen({ navigationUI: 'hide' }) : Promise.reject();
+  pide.then(() => { FS.enFs = true; return movil && vertical() ? screen.orientation.lock('landscape') : null; })
+    .then(relayout).catch(() => { if (movil && vertical()) girar(true); else relayout(); });
+  relayout();
+}
+function cerrarGrande(){
+  if (!FS.fs) return;
+  const { fs, caja, sitio, alCambiar } = FS;
+  removeEventListener('resize', FS.onResize); removeEventListener('keydown', FS.onKey); document.removeEventListener('fullscreenchange', FS.onFs);
+  if (FS.enFs){ FS.enFs = false; try { screen.orientation.unlock(); } catch (e) {} if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+  sitio.parentNode.insertBefore(caja, sitio); sitio.remove();
+  document.body.appendChild(tip); tip.hidden = true; fs.remove(); document.documentElement.classList.remove('con-fs');
+  for (const k in FS) delete FS[k];
+  requestAnimationFrame(() => { if (alCambiar) alCambiar(); const cv = caja.querySelector('canvas'); const ch = cv && Object.values(charts).find(c => c && c.canvas === cv); if (ch && ch.resize) ch.resize(); });
 }
 addEventListener('scroll', () => tip.hidden = true, { passive: true });
 function tablaOrdenable(tabla, filas, columnas, clave, pintarFila){
@@ -923,41 +1036,62 @@ function vCategorias(){
     return { c, t, med: n ? t / n : 0, pctG: G ? t / G : 0, prev: p, dif: t - p, var: p > 0 ? t / p - 1 : null, meses: mesesY(y).map((r, i) => i < Math.max(u, 1) ? (r.cats[c.id] || 0) : null) }; })
     .filter(f => f.t !== 0 || f.prev !== 0);
   const hayPrev = mesesConDatos(y - 1) > 0;
-  const sel = st.catSel;
-  const selC = sel === '__todo' ? null : st.M.cat(sel);
+  // Varias categorías a la vez (vacío = todo el gasto)
+  const vivas = new Set(filas.map(f => f.c.id));
+  const S = st.catsSel = new Set([...st.catsSel].filter(id => vivas.has(id)));
+  const todo = S.size === 0, modo = !todo && S.size > 1 && st.catModo === 'sep' ? 'sep' : 'suma';
+  const grupos = [['b', 'Básico'], ['p', 'Personal']].map(([g, t]) => ({ g, t, fs: filas.filter(f => (f.c.grupo === 'b' ? 'b' : 'p') === g).sort((a, b) => b.t - a.t) })).filter(x => x.fs.length);
+  const estadoG = G2 => { const n2 = G2.fs.filter(f => S.has(f.c.id)).length; return n2 === 0 ? 'false' : n2 === G2.fs.length ? 'true' : 'mixed'; };
+  const selCs = filas.filter(f => S.has(f.c.id)).map(f => f.c);
+  const grupoEntero = grupos.find(G2 => estadoG(G2) === 'true' && G2.fs.length === S.size);
+  const nombreSel = todo ? null : grupoEntero ? grupoEntero.t.toLowerCase() : selCs.length <= 3 ? selCs.map(c => c.nombre).join(', ').replace(/, ([^,]*)$/, ' y $1') : selCs.length + ' categorías';
+  const chipCat = f => `<button type="button" data-c="${f.c.id}" aria-pressed="${S.has(f.c.id)}"><span class="dot" style="background:${colorCat(f.c)}"></span>${esc(f.c.emoji || '')} ${esc(f.c.nombre)}</button>`;
   const v = $('#v-categorias');
   v.innerHTML = `
-    <div class="panel"><header><h2>Compara una categoría entre años</h2><p>Elige una categoría (o todo el gasto) para ver su evolución mes a mes frente a los años anteriores.</p></header>
-      <div class="chips" id="chipsCat"><button type="button" data-c="__todo" aria-pressed="${sel === '__todo'}">Todo el gasto</button>${filas.slice().sort((a, b) => b.t - a.t).map(f => `<button type="button" data-c="${f.c.id}" aria-pressed="${sel === f.c.id}"><span class="dot" style="background:${colorCat(f.c)}"></span>${esc(f.c.emoji || '')} ${esc(f.c.nombre)}</button>`).join('')}</div>
+    <div class="panel"><header><h2>Compara tus categorías entre años</h2><p>Toca las categorías que quieras ver, una o varias. Toca <b>Básico</b> o <b>Personal</b> para elegir el grupo entero.</p>
+        ${S.size > 1 ? `<div class="der chips" id="modoCat"><button type="button" data-m="suma" aria-pressed="${modo === 'suma'}">Sumadas, por año</button><button type="button" data-m="sep" aria-pressed="${modo === 'sep'}">Cada una por separado</button></div>` : ''}</header>
+      <div class="sel-cats" id="chipsCat">
+        <div class="chips"><button type="button" data-todo aria-pressed="${todo}">Todo el gasto</button>${todo ? '' : `<button type="button" data-limpiar class="link-chip">✕ Quitar selección (${S.size})</button>`}</div>
+        ${grupos.map(G2 => `<div class="grupo-cats"><div class="chips"><button type="button" class="chip-grupo" data-g="${G2.g}" aria-pressed="${estadoG(G2)}">${estadoG(G2) === 'true' ? '✓ ' : estadoG(G2) === 'mixed' ? '– ' : ''}${G2.t} <small>${fmt(sum(G2.fs.map(f => f.t)))}</small></button>${G2.fs.map(chipCat).join('')}</div></div>`).join('')}
+      </div>
       <p class="nota" id="fraseCat"></p>
-      <div class="g2" style="margin-top:10px"><div><h3>Cada mes</h3><div class="chart"><canvas id="cCatM"></canvas></div></div><div><h3>Acumulado en el año</h3><div class="chart"><canvas id="cCatA"></canvas></div></div></div>
-      ${leyenda([y, y - 1, y - 2].filter(a => st.M.anios.includes(a)).map(a => [String(a), colorAnio(a), 1]))}
+      <div class="g2" style="margin-top:10px"><div><h3>Cada mes${modo === 'sep' ? ' en ' + y : ''}</h3><div class="chart"><canvas id="cCatM"></canvas></div></div><div><h3>Acumulado en ${modo === 'sep' ? y : 'el año'}</h3><div class="chart"><canvas id="cCatA"></canvas></div></div></div>
+      ${modo === 'sep' ? leyenda(selCs.map(c => [c.nombre, colorCat(c), 1])) : leyenda([y, y - 1, y - 2].filter(a => st.M.anios.includes(a)).map(a => [String(a), colorAnio(a), 1]))}
       <div id="movsCat"></div>
     </div>
-    <div class="panel"><header><h2>Todas tus categorías en ${y}</h2><p>Toca una fila para verla arriba. ${hayPrev ? `La comparación es con los mismos meses de ${y - 1}.` : ''}</p></header>
+    <div class="panel"><header><h2>Todas tus categorías en ${y}</h2><p>Toca una fila para añadirla o quitarla de la gráfica de arriba. ${hayPrev ? `La comparación es con los mismos meses de ${y - 1}.` : ''}</p></header>
       <div class="tabla-w"><table id="tCats"><thead></thead><tbody></tbody></table></div></div>
     <div class="panel"><header><h2>Qué ha subido y qué ha bajado</h2><p>Diferencia con los mismos meses de ${y - 1}. Rojo: gastas más. Verde: gastas menos.</p></header><div class="chart alto"><canvas id="cDif"></canvas></div></div>
     <div class="panel"><header><h2>Mapa de calor</h2><p>Cuanto más oscuro, más gastaste ese mes en esa categoría, comparado con el resto de meses de la misma categoría.</p></header><div class="tabla-w" id="heat"></div></div>`;
-  const pintarFila = f => `<tr class="clic ${sel === f.c.id ? 'sel' : ''}" data-c="${f.c.id}"><td><span class="cat-n"><span class="dot" style="background:${colorCat(f.c)}"></span>${esc(f.c.emoji || '')} ${esc(f.c.nombre)}</span></td><td>${f.c.grupo === 'b' ? 'Básico' : 'Personal'}</td><td>${sparkline(f.meses, colorCat(f.c))}</td><td class="n"><b>${fmt(f.t)}</b></td><td class="n">${fmt(f.med)}</td><td class="n">${pct(f.pctG)}</td><td class="n">${hayPrev ? fmt(f.prev) : '—'}</td><td class="n ${f.dif > 0 ? 'neg' : f.dif < 0 ? 'pos' : ''}">${hayPrev ? fmtS(f.dif) : '—'}</td><td class="n">${f.var === null ? '—' : pctS(f.var)}</td></tr>`;
+  const pintarFila = f => `<tr class="clic ${S.has(f.c.id) ? 'sel' : ''}" data-c="${f.c.id}"><td><span class="cat-n"><span class="dot" style="background:${colorCat(f.c)}"></span>${esc(f.c.emoji || '')} ${esc(f.c.nombre)}</span></td><td>${f.c.grupo === 'b' ? 'Básico' : 'Personal'}</td><td>${sparkline(f.meses, colorCat(f.c))}</td><td class="n"><b>${fmt(f.t)}</b></td><td class="n">${fmt(f.med)}</td><td class="n">${pct(f.pctG)}</td><td class="n">${hayPrev ? fmt(f.prev) : '—'}</td><td class="n ${f.dif > 0 ? 'neg' : f.dif < 0 ? 'pos' : ''}">${hayPrev ? fmtS(f.dif) : '—'}</td><td class="n">${f.var === null ? '—' : pctS(f.var)}</td></tr>`;
   const t = $('#tCats');
-  t.addEventListener('pintada', () => t.querySelectorAll('tr[data-c]').forEach(tr => tr.onclick = () => { st.catSel = tr.dataset.c; vCategorias(); $('#chipsCat').scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+  t.addEventListener('pintada', () => t.querySelectorAll('tr[data-c]').forEach(tr => tr.onclick = () => { const id = tr.dataset.c; S.has(id) ? S.delete(id) : S.add(id); vCategorias(); $('#chipsCat').scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
   tablaOrdenable(t, filas, [
     { k:'n', t:'Categoría', v: f => f.c.nombre }, { k:'g', t:'Grupo', v: f => f.c.grupo || '' }, { k:'s', t:'Mes a mes' },
     { k:'t', t:'Total', n: 1, v: f => f.t, def: 1 }, { k:'m', t:'Media al mes', n: 1, v: f => f.med }, { k:'p', t:'% del gasto', n: 1, v: f => f.pctG },
     { k:'pr', t:`${y - 1} (mismos meses)`, n: 1, v: f => f.prev }, { k:'d', t:'Diferencia', n: 1, v: f => f.dif }, { k:'v', t:'Variación', n: 1, v: f => f.var } ], 'cats', pintarFila);
-  v.querySelectorAll('#chipsCat button').forEach(b => b.onclick = () => { st.catSel = b.dataset.c; vCategorias(); });
-  // Gráficas de la categoría elegida
-  const serie = (a) => mesesY(a).map((r, i) => sel === '__todo' ? r.g : (r.cats[sel] || 0));
+  v.querySelectorAll('#chipsCat [data-c]').forEach(b => b.onclick = () => { const id = b.dataset.c; S.has(id) ? S.delete(id) : S.add(id); vCategorias(); });
+  v.querySelectorAll('#chipsCat [data-g]').forEach(b => b.onclick = () => { const G2 = grupos.find(x => x.g === b.dataset.g); const todas = estadoG(G2) === 'true'; G2.fs.forEach(f => todas ? S.delete(f.c.id) : S.add(f.c.id)); vCategorias(); });
+  v.querySelectorAll('#chipsCat [data-todo], #chipsCat [data-limpiar]').forEach(b => b.onclick = () => { S.clear(); vCategorias(); });
+  v.querySelectorAll('#modoCat button').forEach(b => b.onclick = () => { st.catModo = b.dataset.m; vCategorias(); });
+  // Gráficas de lo elegido
+  const serie = (a, ids) => mesesY(a).map(r => ids ? sum(ids.map(id => r.cats[id] || 0)) : r.g);
+  const idsSel = todo ? null : [...S];
   const anios = [y, y - 1, y - 2].filter(a => st.M.anios.includes(a));
-  const ds = (acu) => anios.map(a => { const lim = a === y ? u : 12; let s = 0; return { label: String(a), data: serie(a).map((x, i) => i >= lim ? null : acu ? (s += x) : x), borderColor: colorAnio(a), backgroundColor: colorAnio(a), borderWidth: a === y ? 3.5 : 2, borderDash: a === y - 2 ? [5, 4] : [], pointRadius: a === y ? 3 : 0 }; });
-  grafica('cCatM', { type:'line', data:{ labels: MC, datasets: ds(false) } });
-  grafica('cCatA', { type:'line', data:{ labels: MC, datasets: ds(true) } });
-  const tY = sum(serie(y).slice(0, u)), tP = sum(serie(y - 1).slice(0, u));
-  $('#fraseCat').innerHTML = `${selC ? 'En <b>' + esc(selC.nombre) + '</b> llevas' : 'En total llevas'} <b>${fmt(tY)}</b> en ${y}` + (tP > 0 ? (Math.abs(tY / tP - 1) < .01 ? `: prácticamente lo mismo que en los mismos meses de ${y - 1}.` : `: <b>${fmt(Math.abs(tY - tP))} ${tY > tP ? 'más' : 'menos'}</b> que en los mismos meses de ${y - 1} (${pctS(tY / tP - 1)}).`) : '.');
+  const acumula = (arr, acu, lim) => { let s2 = 0; return arr.map((x, i) => i >= lim ? null : acu ? (s2 += x) : x); };
+  const ds = (acu) => modo === 'sep'
+    ? selCs.map(c => ({ label: c.nombre, data: acumula(serie(y, [c.id]), acu, u), borderColor: colorCat(c), backgroundColor: colorCat(c), borderWidth: 2.5, pointRadius: 2 }))
+    : anios.map(a => ({ label: String(a), data: acumula(serie(a, idsSel), acu, a === y ? u : 12), borderColor: colorAnio(a), backgroundColor: colorAnio(a), borderWidth: a === y ? 3.5 : 2, borderDash: a === y - 2 ? [5, 4] : [], pointRadius: a === y ? 3 : 0 }));
+  const pie = modo === 'sep' ? { plugins:{ tooltip:{ callbacks:{ footer: it => 'Juntas: ' + fmt(sum(it.map(x => x.raw || 0))) } } } } : {};
+  grafica('cCatM', { type:'line', data:{ labels: MC, datasets: ds(false) }, options: pie });
+  grafica('cCatA', { type:'line', data:{ labels: MC, datasets: ds(true) }, options: pie });
+  const tY = sum(serie(y, idsSel).slice(0, u)), tP = sum(serie(y - 1, idsSel).slice(0, u));
+  $('#fraseCat').innerHTML = `${todo ? 'En total llevas' : 'En <b>' + esc(nombreSel) + '</b> llevas'} <b>${fmt(tY)}</b> en ${y}` + (tP > 0 ? (Math.abs(tY / tP - 1) < .01 ? `: prácticamente lo mismo que en los mismos meses de ${y - 1}.` : `: <b>${fmt(Math.abs(tY - tP))} ${tY > tP ? 'más' : 'menos'}</b> que en los mismos meses de ${y - 1} (${pctS(tY / tP - 1)}).`) : '.');
   // Movimientos de la categoría elegida
-  if (selC){
-    const ms = st.M.movs.filter(x => x.cat === sel && x.y === y && x.tipo === 'g' && (!st.cta || x.cta === st.cta)).sort((a, b) => b.imp - a.imp);
-    $('#movsCat').innerHTML = `<h3 style="margin-top:16px">Gastos de ${esc(selC.nombre)} en ${y} · ${ms.length}</h3><div class="tabla-w" style="max-height:320px;overflow-y:auto"><table><thead><tr><th>Fecha</th><th>Nota</th><th class="n">Importe</th></tr></thead><tbody>${ms.slice(0, 200).map(x => `<tr><td>${x.fecha.split('-').reverse().join('/')}</td><td style="white-space:normal">${esc(x.com || x.det || '—')}</td><td class="n">${fmt2(x.imp)}</td></tr>`).join('') || '<tr><td colspan="3" class="vacio">Sin gastos</td></tr>'}</tbody></table></div>`;
+  if (!todo){
+    const varias = S.size > 1;
+    const ms = st.M.movs.filter(x => S.has(x.cat) && x.y === y && x.tipo === 'g' && (!st.cta || x.cta === st.cta)).sort((a, b) => b.imp - a.imp);
+    $('#movsCat').innerHTML = `<h3 style="margin-top:16px">Gastos de ${esc(nombreSel)} en ${y} · ${ms.length}${ms.length > 200 ? ' (los 200 mayores)' : ''}</h3><div class="tabla-w" style="max-height:320px;overflow-y:auto"><table><thead><tr><th>Fecha</th>${varias ? '<th>Categoría</th>' : ''}<th>Nota</th><th class="n">Importe</th></tr></thead><tbody>${ms.slice(0, 200).map(x => { const c = st.M.cat(x.cat); return `<tr><td>${x.fecha.split('-').reverse().join('/')}</td>${varias ? `<td><span class="cat-n"><span class="dot" style="background:${colorCat(c)}"></span>${esc(c ? c.nombre : '')}</span></td>` : ''}<td style="white-space:normal">${esc(x.com || x.det || '—')}</td><td class="n">${fmt2(x.imp)}</td></tr>`; }).join('') || `<tr><td colspan="${varias ? 4 : 3}" class="vacio">Sin gastos</td></tr>`}</tbody></table></div>`;
   }
   // Subidas y bajadas
   const dif = filas.filter(f => Math.abs(f.dif) >= 1 && hayPrev).sort((a, b) => b.dif - a.dif);
@@ -1217,7 +1351,8 @@ function productosFuturo(F){
 function simular(F, ahorro, meses){
   const P = productosFuturo(F), partir = F.partir !== false;
   const items = P.lista.map(x => ({ v: partir ? x.hoy : 0, mes: x.mes, t: Math.pow(1 + (x.rent || 0) / 100, 1 / 12) - 1 }));
-  const reparto = sum(P.lista.map(x => x.mes)), restoCta = ahorro - reparto;
+  const reparto = sum(P.lista.map(x => x.mes)), ctaAuto = F.ctaMes === null || F.ctaMes === undefined;
+  const restoCta = ctaAuto ? ahorro - reparto : F.ctaMes, mensual = reparto + restoCta, dif = ahorro - mensual;
   items.push({ v: partir ? P.cuentasHoy : 0, mes: restoCta, t: Math.pow(1 + (F.ctaRent || 0) / 100, 1 / 12) - 1 });
   const C = { total: sum(items.map(x => x.v)) };
   items.forEach(x => { x.ap = x.v; });
@@ -1226,10 +1361,10 @@ function simular(F, ahorro, meses){
   let aport = C.total, quieto = C.total; const filas = [{ m: 0, total: C.total, aportado: C.total, quieto, ...foto() }];
   for (let m = 1; m <= meses; m++){
     items.forEach(x => { x.v = x.v * (1 + x.t) + x.mes; x.ap += x.mes; });
-    aport += ahorro; quieto += ahorro;
+    aport += mensual; quieto += mensual;
     if (m % 12 === 0 || m === meses) filas.push({ m, total: sum(items.map(x => x.v)), aportado: aport, quieto, ...foto() });
   }
-  return { filas, C, reparto, restoCta, P, series, final: items.map(x => x.v) };
+  return { filas, C, reparto, restoCta, ctaAuto, mensual, dif, P, series, final: items.map(x => x.v) };
 }
 function cuandoLlego(F, ahorro, meta){
   if (!(meta > 0)) return null;
@@ -1240,9 +1375,9 @@ function cuandoLlego(F, ahorro, meta){
   return fs.filas[k].m;
 }
 const ksig = v => Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(Math.abs(v) >= 1e7 ? 0 : 1).replace('.', ',') + ' M€' : Math.abs(v) >= 1000 ? miles(String(Math.round(v / 1000))) + ' k€' : fmt(v);
-function svgFuturo(sim, anioIni, ancho, modo, ocultos){
+function svgFuturo(sim, anioIni, ancho, modo, ocultos, alto){
   ocultos = ocultos || new Set(); const porProd = modo !== 'gan';
-  const W = Math.max(300, Math.round(ancho || 760)), H = W < 500 ? 260 : 320, L = 54, R = 12, T = 14, B = 30, f = sim.filas.filter(x => x.m % 12 === 0 || x === sim.filas[sim.filas.length - 1]);
+  const W = Math.max(300, Math.round(ancho || 760)), H = alto > 150 ? Math.round(alto) : W < 500 ? 260 : 320, L = 54, R = 12, T = 14, B = 30, f = sim.filas.filter(x => x.m % 12 === 0 || x === sim.filas[sim.filas.length - 1]);
   const vis = sim.series.map((x, i) => ({ ...x, i })).filter(x => !ocultos.has(x.id));
   const pos = v => Math.max(0, v);
   // Capas apiladas: la de abajo es la que más vale al final
@@ -1295,10 +1430,13 @@ function vFuturo(){
   const filaProd = x => `<div class="opcion" data-p="${x.id}">
       <header><i style="background:${x.color}"></i>${x.extra ? `<input value="${esc(x.nombre)}" data-k="nombre" aria-label="Nombre">` : `<b style="flex:1;font-variant-numeric:normal">${esc(x.nombre)}</b>`}<span class="chip neu">${esc(x.tipo)}</span>${x.extra ? '<button type="button" class="quitar" data-quitar aria-label="Quitar">✕</button>' : ''}</header>
       ${x.extra ? '' : `<div class="sub">Vale hoy <b style="color:var(--ink)">${fmt(x.hoy)}</b></div>`}
-      <div class="sub">Al mes <label class="euros"><input inputmode="decimal" value="${miles(String(Math.round(x.mes)))}" data-k="mes" aria-label="Lo que metes al mes en ${esc(x.nombre)}"><span>€</span></label>
-        ${x.extra ? '' : `<span>${x.defMes ? 'sueles meter ' + fmt(x.defMes) : 'no has metido nada en el último año'}</span>`}</div>
-      <div class="sub">Rentabilidad al año <label class="euros"><input inputmode="decimal" value="${String(x.rent).replace('.', ',')}" data-k="rent" aria-label="Rentabilidad anual de ${esc(x.nombre)}"><span>%</span></label>
-        <span>${!x.hist ? (x.extra ? 'pon la que esperas' : 'aún no hay historial suficiente') : x.hist.meses < 12
+      <div class="campos2">
+        <label class="campo2"><span class="et">Al mes</span><span class="euros"><input inputmode="decimal" value="${miles(String(Math.round(x.mes)))}" data-k="mes" aria-label="Lo que metes al mes en ${esc(x.nombre)}"><span>€</span></span>
+          <small>${x.extra ? '&nbsp;' : x.defMes ? 'sueles meter ' + fmt(x.defMes) : 'nada en el último año'}</small></label>
+        <label class="campo2"><span class="et">Rentabilidad</span><span class="euros"><input inputmode="decimal" value="${String(x.rent).replace('.', ',')}" data-k="rent" aria-label="Rentabilidad anual de ${esc(x.nombre)}"><span>%</span></span>
+          <small>al año${x.extra ? ', la que esperas' : ''}</small></label>
+      </div>
+      <div class="sub"><span>${!x.hist ? (x.extra ? '' : 'Aún no hay historial suficiente.') : x.hist.meses < 12
           ? `tu histórico: <b style="color:var(--ink)">${pctS(x.hist.total, 1)}</b> sobre lo aportado en ${x.hist.meses} meses (poco tiempo para saberlo)`
           : `tu histórico: <b style="color:var(--ink)">${pctS(x.hist.anual, 1)}</b> al año desde ${MC[x.hist.desde.m - 1].toLowerCase()} ${x.hist.desde.y}${x.hist.fiable ? '' : ' (demasiado extremo para proyectarlo)'}`}</span></div>
       <div class="sub" data-aviso ${extremo(x.rent) ? '' : 'hidden'}><span class="chip aviso-c">! ${x.rent > 10 ? 'Muy optimista' : 'Negativa'} para tantos años</span><button type="button" class="btn" data-prudente style="min-height:28px;padding:2px 8px;font-size:.82rem">Usar ${PRUDENTE} %</button></div>
@@ -1323,7 +1461,8 @@ function vFuturo(){
       + `<button type="button" data-todos>${ocu.size ? 'Ver todos' : 'Quitar todos'}</button>`;
     $('#futVer').querySelectorAll('button[data-id]').forEach(bt => bt.onclick = () => { const id = bt.dataset.id; ocu.has(id) ? ocu.delete(id) : ocu.add(id); F.ocultos = [...ocu]; pinta(); });
     $('#futVer').querySelector('[data-todos]').onclick = () => { F.ocultos = ocu.size ? [] : sim.series.map(x => x.id); pinta(); };
-    $('#futGraf').innerHTML = svgFuturo(sim, anioIni, $('#futGraf').clientWidth, modo, ocu); conTip($('#futGraf'));
+    const enFs = $('#futGraf').closest('.fs');
+    $('#futGraf').innerHTML = svgFuturo(sim, anioIni, $('#futGraf').clientWidth, modo, ocu, enFs ? $('#futGraf').clientHeight - 6 : 0); conTip($('#futGraf'));
     $('#futLey').innerHTML = modo === 'prod' ? '<p class="nota" style="margin:6px 0 0">Toca un nombre de arriba para quitarlo o ponerlo. La línea es el total de lo que ves.</p>'
       : leyenda([['Lo que pones tú', css('--s-ing')], ['Lo que gana tu dinero', css('--s-aho')], ['Si lo dejas en la cuenta', css('--ink'), 1]]);
     // Tabla cuenta a cuenta
@@ -1333,19 +1472,40 @@ function vFuturo(){
     const filasT = sim.series.map((x, i) => { const fin = u.por[i], ap = u.apor[i];
       return `<tr style="${ocu.has(x.id) && modo === 'prod' ? 'opacity:.5' : ''}"><td><i class="pt" style="background:${x.color}"></i>${esc(x.nombre)}</td><td class="n">${fmt(sim.filas[0].por[i])}</td><td class="n">${fmt(mesesP[i])}</td><td class="n">${String(Math.round(rents[i] * 10) / 10).replace('.', ',')} %</td>
         ${hitosT.map(a => `<td class="n${a === F.anios ? ' fuerte' : ''}">${fmt(fila(a).por[i])}</td>`).join('')}<td class="n">${fmt(ap)}</td><td class="n ${fin - ap < 0 ? 'neg' : 'pos'}">${fmtS(fin - ap)}</td></tr>`; }).join('');
+    $('#futCards').innerHTML = sim.series.map((x, i) => { const fin = u.por[i], ap = u.apor[i];
+      return `<div class="fcard" style="${ocu.has(x.id) && modo === 'prod' ? 'opacity:.5' : ''}"><header><i style="background:${x.color}"></i><b>${esc(x.nombre)}</b><span>${fmt(mesesP[i])}/mes · ${String(Math.round(rents[i] * 10) / 10).replace('.', ',')} %</span></header>
+        <div class="fgrid"><div><span>Hoy</span><b>${fmt(sim.filas[0].por[i])}</b></div>${hitosT.map(a => `<div class="${a === F.anios ? 'fin' : ''}"><span>En ${a} ${a === 1 ? 'año' : 'años'}</span><b>${fmt(fila(a).por[i])}</b></div>`).join('')}
+        <div><span>Pones tú</span><b>${fmt(ap)}</b></div><div><span>Gana</span><b class="${fin - ap < 0 ? 'neg' : 'pos'}">${fmtS(fin - ap)}</b></div></div></div>`; }).join('')
+      + `<div class="fcard total"><header><b>Total</b><span>${fmt(sim.mensual)}/mes</span></header><div class="fgrid"><div><span>Hoy</span><b>${fmt(sim.C.total)}</b></div>${hitosT.map(a => `<div class="${a === F.anios ? 'fin' : ''}"><span>En ${a} ${a === 1 ? 'año' : 'años'}</span><b>${fmt(fila(a).total)}</b></div>`).join('')}<div><span>Pones tú</span><b>${fmt(u.aportado)}</b></div><div><span>Gana</span><b class="${gan < 0 ? 'neg' : 'pos'}">${fmtS(gan)}</b></div></div></div>`;
     $('#futTabP').textContent = `Cuánto tendrías en cada una con lo que metes al mes y su rentabilidad. "Pones tú" es lo que tiene hoy más lo que meterás en ${F.anios} ${F.anios === 1 ? 'año' : 'años'}.`;
     $('#futTab').innerHTML = `<thead><tr><th>Cuenta o fondo</th><th class="n">Hoy</th><th class="n">Al mes</th><th class="n">Rentab.</th>${hitosT.map(a => `<th class="n">En ${a} ${a === 1 ? 'año' : 'años'}<br><small>${anioIni + a}</small></th>`).join('')}<th class="n">Pones tú</th><th class="n">Gana</th></tr></thead>
-      <tbody>${filasT}</tbody><tfoot><tr><td>Total</td><td class="n">${fmt(sim.C.total)}</td><td class="n">${fmt(AH)}</td><td></td>${hitosT.map(a => `<td class="n">${fmt(fila(a).total)}</td>`).join('')}<td class="n">${fmt(u.aportado)}</td><td class="n ${gan < 0 ? 'neg' : 'pos'}">${fmtS(gan)}</td></tr></tfoot>`;
+      <tbody>${filasT}</tbody><tfoot><tr><td>Total</td><td class="n">${fmt(sim.C.total)}</td><td class="n">${fmt(sim.mensual)}</td><td></td>${hitosT.map(a => `<td class="n">${fmt(fila(a).total)}</td>`).join('')}<td class="n">${fmt(u.aportado)}</td><td class="n ${gan < 0 ? 'neg' : 'pos'}">${fmtS(gan)}</td></tr></tfoot>`;
     $('#futMeta').innerHTML = mMeta === null ? 'Con estos números no llegarías en 80 años.' : mMeta === 0 ? '¡Ya lo tienes!' : `Llegarías en <b>${Math.floor(mMeta / 12) ? Math.floor(mMeta / 12) + (Math.floor(mMeta / 12) === 1 ? ' año' : ' años') : ''}${Math.floor(mMeta / 12) && mMeta % 12 ? ' y ' : ''}${mMeta % 12 ? (mMeta % 12) + (mMeta % 12 === 1 ? ' mes' : ' meses') : ''}</b>, hacia ${MESES[fechaMeta.getMonth()].toLowerCase()} de ${fechaMeta.getFullYear()}.`;
     // Reparto de lo que ahorras
     const P = sim.P, partes = P.lista.filter(x => x.mes > 0).map(x => [x.nombre, x.mes, x.color]);
     if (sim.restoCta > 0) partes.push(['Tus cuentas', sim.restoCta, css('--s-y2')]);
     const totB = sum(partes.map(x => x[1])) || 1;
     $('#futBarra').innerHTML = partes.map(([t, x, c]) => `<i style="width:${x / totB * 100}%;background:${c}" title="${esc(t)}: ${fmt(x)}"></i>`).join('');
-    $('#futRep').innerHTML = sim.restoCta >= 0
-      ? `Repartes <b>${fmt(sim.reparto)}</b> al mes en tus productos y <b>${fmt(sim.restoCta)}</b> se quedan en tus cuentas.`
-      : `Repartes <b>${fmt(sim.reparto)}</b> al mes, <b class="neg">${fmt(-sim.restoCta)} más de lo que ahorras</b>: esa diferencia saldría de tus cuentas cada mes.`;
-    $('#futCtaMes').textContent = fmt(sim.restoCta) + ' al mes';
+    // ¿Cuadra lo que repartes con lo que ahorras?
+    const pasa = sim.ctaAuto ? sim.restoCta < 0 : sim.dif < -0.5, falta = !sim.ctaAuto && sim.dif > 0.5, ok = !pasa && !falta;
+    const exceso = sim.ctaAuto ? -sim.restoCta : -sim.dif;
+    const estado = ok ? `<b class="pos">✓ Cuadra.</b> ${sim.ctaAuto && sim.restoCta > 0 ? `Lo que sobra (${fmt(sim.restoCta)}) va a tus cuentas.` : 'Repartes justo lo que ahorras.'}`
+      : pasa ? `Repartes más de lo que ahorras${sim.ctaAuto ? ': saldría de tus cuentas cada mes' : ''}.`
+      : 'Ese dinero no está en ninguna cuenta ni fondo y no cuenta en el cálculo.';
+    const botones = ok ? '' : `<div class="fila" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+        ${pasa || falta ? `<button type="button" class="btn mini" data-cu="ahorro">Ahorrar ${fmt(sim.ctaAuto ? sim.reparto : sim.mensual)} al mes</button>` : ''}
+        ${falta ? `<button type="button" class="btn mini" data-cu="cta">Meter lo que falta en tus cuentas</button>` : ''}
+        ${pasa && !sim.ctaAuto ? `<button type="button" class="btn mini" data-cu="cta">Ajustar tus cuentas (${fmt(Math.max(0, AH - sim.reparto))})</button>` : ''}</div>`;
+    $('#futCuadre').className = 'cuadre ' + (ok ? 'ok' : 'mal');
+    $('#futCuadre').innerHTML = `<div class="cas"><div><span>Ahorras</span><b>${fmt(AH)}</b></div><div><span>Repartes</span><b>${fmt(sim.ctaAuto ? sim.reparto + Math.max(0, sim.restoCta) : sim.mensual)}</b></div><div><span>${ok ? 'Diferencia' : pasa ? 'Te pasas' : 'Te faltan'}</span><b class="${ok ? '' : 'neg'}">${ok ? '0 €' : fmt(pasa ? exceso : sim.dif)}</b></div></div><p>${estado}</p>${botones}`;
+    $('#futCuadre').querySelectorAll('[data-cu]').forEach(bt => bt.onclick = () => {
+      if (bt.dataset.cu === 'ahorro'){ F.ahorro = sim.ctaAuto ? sim.reparto : sim.mensual; $('#futAh').value = miles(String(Math.round(F.ahorro))); $('#futAhR').value = F.ahorro; }
+      else F.ctaMes = null;
+      pinta(); });
+    $('#futRep').innerHTML = `${ok ? '✓' : '!'} Ahorras <b>${fmt(AH)}</b> y repartes <b>${fmt(sim.ctaAuto ? sim.reparto + Math.max(0, sim.restoCta) : sim.mensual)}</b>: ${sim.P.lista.filter(x => x.mes).length} ${sim.P.lista.filter(x => x.mes).length === 1 ? 'producto' : 'productos'} con ${fmt(sim.reparto)} y tus cuentas con ${fmt(sim.restoCta)}.`;
+    if (document.activeElement !== $('#futCtaMesI')) $('#futCtaMesI').value = miles(String(Math.round(sim.restoCta)));
+    $('#futCtaNota').innerHTML = sim.ctaAuto ? 'lo que sobra de lo demás' : '<button type="button" class="link-b" id="futCtaAuto">Poner lo que sobre</button>';
+    const ca = $('#futCtaAuto'); if (ca) ca.onclick = () => { F.ctaMes = null; pinta(); };
     $('#futIni').innerHTML = sim.C.total ? 'Empiezas con <b>' + fmt(sim.C.total) + '</b>: ' + fmt(P.cuentasHoy) + ' en tus cuentas y ' + fmt(sim.C.total - P.cuentasHoy) + ' en tus ahorros e inversiones.' : '';
     v.querySelectorAll('.opcion[data-p]').forEach(div => { const x = P.lista.find(z => z.id === div.dataset.p); const av = div.querySelector('[data-aviso]'); if (x && av){ av.hidden = !extremo(x.rent); av.querySelector('.chip').textContent = '! ' + (x.rent > 10 ? 'Muy optimista' : 'Negativa') + ' para tantos años'; } });
     guardarFuturo();
@@ -1361,10 +1521,13 @@ function vFuturo(){
           <div style="display:grid;gap:8px">${P0.lista.map(filaProd).join('')}
             <div class="opcion"><header><i style="background:${css('--s-y2')}"></i><b style="flex:1">Tus cuentas</b><span class="chip neu">Cuenta corriente</span></header>
               <div class="sub">Vale hoy <b style="color:var(--ink)">${fmt(P0.cuentasHoy)}</b></div>
-              <div class="sub">Al mes <b style="color:var(--ink)" id="futCtaMes"></b><span>lo que no repartes en lo demás</span></div>
-              <div class="sub">Rentabilidad al año <label class="euros"><input inputmode="decimal" id="futCtaR" value="${String(F.ctaRent || 0).replace('.', ',')}" aria-label="Rentabilidad de tus cuentas"><span>%</span></label></div></div>
+              <div class="campos2">
+                <label class="campo2"><span class="et">Al mes</span><span class="euros"><input inputmode="decimal" id="futCtaMesI" aria-label="Lo que metes al mes en tus cuentas"><span>€</span></span><small id="futCtaNota"></small></label>
+                <label class="campo2"><span class="et">Rentabilidad</span><span class="euros"><input inputmode="decimal" id="futCtaR" value="${String(F.ctaRent || 0).replace('.', ',')}" aria-label="Rentabilidad de tus cuentas"><span>%</span></span><small>al año</small></label>
+              </div></div>
           </div>
-          <button type="button" class="btn" id="futAdd" style="justify-self:start">+ Añadir un fondo nuevo</button></div>
+          <button type="button" class="btn" id="futAdd" style="justify-self:start">+ Añadir un fondo nuevo</button>
+          <div class="cuadre" id="futCuadre" aria-live="polite"></div></div>
         <div class="campo-f"><label for="futAn">Durante <span id="futAnT">${F.anios}</span> años</label><input type="range" id="futAn" min="1" max="40" value="${F.anios}"></div>
         <label class="chk-f"><input type="checkbox" id="futPartir" ${F.partir !== false ? 'checked' : ''}><span>Partir de lo que ya tienes en cada cuenta y fondo<br><small class="nota" id="futIni"></small></span></label>
         <div class="campo-f"><label>Inflación al año</label><div class="fila"><label class="euros pq"><input id="futInf" inputmode="decimal" value="${String(F.inflacion).replace('.', ',')}"><span>%</span></label><span class="nota" style="margin:0">Para calcular cuánto valdría en euros de hoy.</span></div></div>
@@ -1373,10 +1536,10 @@ function vFuturo(){
       <div class="der-f" style="display:grid;gap:18px;min-width:0">
         <div class="panel" id="futRes"></div>
         <div class="panel"><header><h2>Cómo crecería</h2><p>Pasa el dedo o el ratón por la gráfica para ver cada año.</p>
-            <div class="der chips" id="futModo"><button type="button" data-m="prod">Por cuenta y fondo</button><button type="button" data-m="gan">Lo que pones y lo que gana</button></div></header>
-          <div class="chips" id="futVer" style="margin-bottom:10px"></div>
-          <div id="futGraf"></div><div id="futLey"></div></div>
-        <div class="panel"><header><h2>Cuenta a cuenta</h2><p id="futTabP"></p></header><div class="tabla-w"><table class="t-fut" id="futTab"></table></div></div>
+            <div class="der chips" id="futModo"><button type="button" data-m="prod">Por fondo</button><button type="button" data-m="gan">Puesto y ganado</button></div></header>
+          <div class="caja-g" id="futCaja"><div class="chips" id="futVer" style="margin-bottom:10px"></div>
+          <div id="futGraf"></div><div id="futLey"></div></div></div>
+        <div class="panel"><header><h2>Cuenta a cuenta</h2><p id="futTabP"></p></header><div class="tabla-w solo-ancho"><table class="t-fut" id="futTab"></table></div><div class="fcards" id="futCards"></div></div>
         <div class="panel"><header><h2>¿Cuándo llegarías a…?</h2></header><div class="fila" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><label class="euros" style="width:180px"><input id="futMetaI" inputmode="decimal" value="${miles(String(F.meta))}" aria-label="Cantidad objetivo"><span>€</span></label><span id="futMeta"></span></div></div>
         <p class="nota" style="margin:0">Es una estimación. Tu histórico es lo que ha pasado hasta ahora y no garantiza lo que pasará: la rentabilidad cambia cada año y puede ser negativa. No incluye comisiones ni impuestos (en España, la ganancia de un fondo tributa cuando lo vendes).</p>
       </div>
@@ -1389,8 +1552,9 @@ function vFuturo(){
   $('#futInf').oninput = e => { F.inflacion = num(e.target.value); pinta(); };
   $('#futMetaI').oninput = e => { F.meta = num(e.target.value); pinta(); };
   $('#futCtaR').oninput = e => { F.ctaRent = num(e.target.value); pinta(); };
+  $('#futCtaMesI').oninput = e => { F.ctaMes = e.target.value.trim() === '' ? null : num(e.target.value); pinta(); };
   $('#futAdd').onclick = () => { F.extra.push({ id: 'n' + Date.now(), nombre: 'Fondo nuevo', mes: 0, rent: PRUDENTE }); vFuturo(); };
-  $('#futReset').onclick = () => { Object.assign(F, { ahorro: null, anios: 20, inflacion: 2.5, partir: true, prod: {}, extra: [], ctaRent: 0, ocultos: [], modoGraf: 'prod' }); vFuturo(); };
+  $('#futReset').onclick = () => { Object.assign(F, { ahorro: null, anios: 20, inflacion: 2.5, partir: true, prod: {}, extra: [], ctaRent: 0, ctaMes: null, ocultos: [], modoGraf: 'prod' }); vFuturo(); };
   v.querySelectorAll('.opcion[data-p]').forEach(div => {
     const id = div.dataset.p, ext = F.extra.find(x => x.id === id), dest = () => ext || (F.prod[id] = F.prod[id] || {});
     div.querySelectorAll('[data-k]').forEach(inp => inp.oninput = () => { const k = inp.dataset.k; dest()[k] = k === 'nombre' ? inp.value : num(inp.value); pinta(); });
@@ -1401,6 +1565,7 @@ function vFuturo(){
   v.querySelectorAll('#futModo button').forEach(bt => bt.onclick = () => { F.modoGraf = bt.dataset.m; pinta(); });
   st._pintaFut = pinta;
   pinta();
+  ponBotonGrande($('#futCaja'), () => st._pintaFut && st._pintaFut());
 }
 // Al girar el móvil o cambiar el tamaño de la ventana, la gráfica del futuro se ajusta
 let tFut; addEventListener('resize', () => { clearTimeout(tFut); tFut = setTimeout(() => { if (st.tab === 'futuro' && st._pintaFut) st._pintaFut(); }, 200); });
