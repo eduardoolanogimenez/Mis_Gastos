@@ -193,7 +193,8 @@ h3{font-size:1rem;margin:0}
 .fs-cuerpo{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
 .fs-cuerpo>.chart{flex:1;height:auto!important;min-height:0}
 .fs-cuerpo>.caja-g{flex:1;display:flex;flex-direction:column;min-height:0}
-.fs #futGraf{flex:1;min-height:0}.fs #futGraf svg{max-width:none!important;height:100%}
+.fs .caja-g>.chart{flex:1;height:auto!important;min-height:0}
+.fs #futVer{margin-bottom:4px!important;gap:4px}.fs #futVer button{padding:2px 8px;font-size:.78rem;min-height:26px}.fs #futLey .nota{display:none}
 .fs .btn-grande{display:none}
 html.con-fs,html.con-fs body{overflow:hidden}
 .cuadre{position:sticky;bottom:8px;z-index:3;border-radius:12px;padding:10px 12px;background:var(--surface);border:2px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.12)}
@@ -670,7 +671,13 @@ function grafica(id, cfg){
   if (cfg._valores && !o.scales?.y?.stacked) o.layout = { padding: { top: 18 } };
   (cfg.data.datasets || []).forEach(d => {
     if (cfg.type === 'bar' || d.type === 'bar'){ d.borderRadius = d.borderRadius ?? 4; d.borderSkipped = d.borderSkipped ?? 'start'; d.maxBarThickness = d.maxBarThickness ?? 34; d.borderWidth = d.borderWidth ?? 0; }
-    if (cfg.type === 'line' || d.type === 'line'){ d.borderWidth = d.borderWidth ?? 2; d.pointRadius = d.pointRadius ?? 0; d.pointHoverRadius = 5; d.tension = d.tension ?? .25; d.spanGaps = false; }
+    if (cfg.type === 'line' || d.type === 'line'){ d.borderWidth = d.borderWidth ?? 2; d.tension = d.tension ?? .25; d.spanGaps = false;
+      // Puntos en cada valor: más grandes en la serie destacada; sin puntos en líneas de referencia planas o con muchísimos valores
+      const vals = (d.data || []).filter(v => v !== null && v !== undefined).map(v => typeof v === 'object' ? v.y : v);
+      const plana = vals.length > 1 && vals.every(v => v === vals[0]);
+      const r = plana || vals.length > 80 ? 0 : vals.length > 40 ? 2 : Math.max(3, d.pointRadius || 0);
+      d.pointRadius = r; d.pointHoverRadius = Math.max(5, r + 2);
+      d.pointBackgroundColor = d.pointBackgroundColor ?? d.borderColor; d.pointBorderColor = d.pointBorderColor ?? K.surface; d.pointBorderWidth = r ? 1.5 : 0; }
   });
   charts[id] = new Chart(el, cfg);
   // Una sola barra de botones arriba a la derecha: marcar zona, alejar, acercar, ver entera y pantalla completa
@@ -687,7 +694,7 @@ function grafica(id, cfg){
     el.ondblclick = () => charts[id]?.resetZoom();
     zonaConDedo(id, box, el);
   }
-  box.appendChild(b); ponBotonGrande(box);
+  box.appendChild(b); ponBotonGrande(cfg._grande || box, cfg._alCambiar, b);
 }
 /* Ampliar marcando un rectángulo (ratón o dedo) */
 function modoZona(id, box, on){
@@ -763,12 +770,12 @@ function tituloGraf(caja){
   if (h && /^H[23]$/.test(h.tagName)) return h.textContent;
   const p = caja.closest('.panel'); return (p && p.querySelector('h2')?.textContent) || 'Gráfica';
 }
-function ponBotonGrande(caja, alCambiar){
-  if (!caja || caja.querySelector('.btn-grande')) return;
+function ponBotonGrande(caja, alCambiar, donde){
+  if (!caja || (donde || caja).querySelector('.btn-grande')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-grande'; b.title = 'Ver en pantalla completa'; b.setAttribute('aria-label', 'Ver en pantalla completa');
   b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   b.onclick = e => { e.stopPropagation(); abrirGrande(caja, alCambiar); };
-  const barra = caja.querySelector(':scope > .zbar'); (barra || caja).appendChild(b);
+  (donde || caja.querySelector(':scope > .zbar') || caja).appendChild(b);
 }
 function abrirGrande(caja, alCambiar){
   cerrarGrande();
@@ -1420,48 +1427,29 @@ function cuandoLlego(F, ahorro, meta){
   return fs.filas[k].m;
 }
 const ksig = v => Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(Math.abs(v) >= 1e7 ? 0 : 1).replace('.', ',') + ' M€' : Math.abs(v) >= 1000 ? miles(String(Math.round(v / 1000))) + ' k€' : fmt(v);
-function svgFuturo(sim, anioIni, ancho, modo, ocultos, alto){
-  ocultos = ocultos || new Set(); const porProd = modo !== 'gan';
-  const W = Math.max(300, Math.round(ancho || 760)), H = alto > 150 ? Math.round(alto) : W < 500 ? 260 : 320, L = 54, R = 12, T = 14, B = 30, f = sim.filas.filter(x => x.m % 12 === 0 || x === sim.filas[sim.filas.length - 1]);
-  const vis = sim.series.map((x, i) => ({ ...x, i })).filter(x => !ocultos.has(x.id));
-  const pos = v => Math.max(0, v);
-  // Capas apiladas: la de abajo es la que más vale al final
-  const capas = vis.slice().sort((p, q) => pos(f[f.length - 1].por[q.i]) - pos(f[f.length - 1].por[p.i]));
-  const acum = []; let base = f.map(() => 0);
-  capas.forEach(c => { const tope = base.map((b0, k) => b0 + pos(f[k].por[c.i])); acum.push({ ...c, base, tope }); base = tope; });
-  const totVis = base;
-  const max = Math.max(...(porProd ? totVis : f.map(x => Math.max(x.total, x.quieto))), 1);
-  const paso = (() => { const crudo = max / 4, e = Math.pow(10, Math.floor(Math.log10(crudo))); return [1, 2, 2.5, 5, 10].map(k => k * e).find(k => k >= crudo); })();
-  const top = Math.ceil(max / paso) * paso, n = f[f.length - 1].m / 12;
-  const X = m => L + (W - L - R) * (m / 12) / Math.max(n, 1), Y = v => T + (H - T - B) * (1 - v / top);
-  const area = (arr, bas) => 'M' + arr.map((v, i) => X(f[i].m).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L') + ' L' + bas.slice().reverse().map((v, i) => X(f[f.length - 1 - i].m).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L') + ' Z';
-  const linea = arr => 'M' + arr.map((v, i) => X(f[i].m).toFixed(1) + ',' + Y(v).toFixed(1)).join(' L');
-  let g = '';
-  for (let v = 0; v <= top + 1e-6; v += paso) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--line')}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${ksig(v)}</text>`;
-  const salto = (n > 24 ? 5 : n > 12 ? 2 : 1) * (W < 500 && n > 6 ? 2 : 1);
-  f.forEach(x => { const a = x.m / 12, ultimo = x === f[f.length - 1];
-    if ((a % salto === 0 && (ultimo || (n - a) >= salto * .6)) || ultimo) g += `<text x="${X(x.m)}" y="${H - 10}" text-anchor="${a === 0 ? 'start' : ultimo ? 'end' : 'middle'}">${a === 0 ? 'Hoy' : anioIni + Math.round(a)}</text>`; });
-  const cuando = x => x.m === 0 ? 'Hoy' : 'En ' + (x.m / 12) + (x.m === 12 ? ' año' : ' años') + ' (' + (anioIni + x.m / 12) + ')';
-  const zona = (x, i, tip) => { const x0 = i ? (X(f[i - 1].m) + X(x.m)) / 2 : L, x1 = i < f.length - 1 ? (X(x.m) + X(f[i + 1].m)) / 2 : W - R;
-    return `<rect x="${x0}" y="${T}" width="${Math.max(1, x1 - x0)}" height="${H - T - B}" fill="transparent" data-tip="${tip.replace(/"/g, '&quot;')}"/>`; };
-  const sur = css('--surface');
-  if (porProd){
-    const zonas = f.map((x, i) => zona(x, i, `<b>${cuando(x)}</b>` + capas.slice().reverse().map(c => `<br><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${c.color};margin-right:5px"></i>${esc(c.nombre)}: ${fmt(x.por[c.i])}`).join('') + `<br><b>${vis.length < sim.series.length ? 'Total de lo que ves' : 'Total'}: ${fmt(totVis[i])}</b>`)).join('');
-    const ult = f.length - 1;
-    return `<svg class="fut-svg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block" role="img" aria-label="Cómo crecería cada cuenta y fondo">${g}
-      ${acum.map(c => `<path d="${area(c.tope, c.base)}" fill="${c.color}" fill-opacity=".78" stroke="${sur}" stroke-width="1.5" stroke-linejoin="round"/>`).join('')}
-      ${vis.length ? `<path d="${linea(totVis)}" fill="none" stroke="${css('--ink')}" stroke-width="2"/><circle cx="${X(f[ult].m)}" cy="${Y(totVis[ult])}" r="4.5" fill="${css('--ink')}" stroke="${sur}" stroke-width="2"/>` : `<text x="${(L + W - R) / 2}" y="${(T + H - B) / 2}" text-anchor="middle">Marca algún producto para verlo</text>`}
-      ${zonas}</svg>`;
+const alfa = (c, a) => /^#[0-9a-f]{6}$/i.test(c) ? c + Math.round(a * 255).toString(16).padStart(2, '0') : /^#[0-9a-f]{3}$/i.test(c) ? '#' + [...c.slice(1)].map(x => x + x).join('') + Math.round(a * 255).toString(16).padStart(2, '0') : c;
+/** Gráfica del Futuro con Chart.js: zoom, marcar zona, puntos y pantalla completa como las demás */
+function grafFuturo(sim, anioIni, modo, ocultos){
+  const f = sim.filas.filter(x => x.m % 12 === 0 || x === sim.filas[sim.filas.length - 1]);
+  const labels = f.map(x => x.m === 0 ? 'Hoy' : String(anioIni + Math.round(x.m / 12)));
+  const tituloT = items => { const x = f[items[0].dataIndex]; return x.m === 0 ? 'Hoy' : 'En ' + x.m / 12 + (x.m === 12 ? ' año' : ' años') + ' (' + (anioIni + x.m / 12) + ')'; };
+  const tinta = css('--ink');
+  let datasets;
+  if (modo !== 'gan'){
+    const pos = v => Math.max(0, v), ult = f.length - 1;
+    const capas = sim.series.map((x, i) => ({ ...x, i })).filter(x => !ocultos.has(x.id)).sort((p, q) => pos(f[ult].por[q.i]) - pos(f[ult].por[p.i]));
+    datasets = capas.map((c, k) => ({ label: c.nombre, data: f.map(x => pos(x.por[c.i])), borderColor: c.color, backgroundColor: alfa(c.color, .72), fill: k ? '-1' : 'origin', stack: 'fondos', borderWidth: 1.5, tension: .3, order: 2 }));
+    if (capas.length) datasets.push({ label: capas.length < sim.series.length ? 'Total de lo que ves' : 'Total', data: f.map(x => sum(capas.map(c => pos(x.por[c.i])))), borderColor: tinta, backgroundColor: tinta, fill: false, stack: 'total', borderWidth: 2.5, tension: .3, order: 1 });
+  } else {
+    datasets = [
+      { label: 'Lo que pones tú', data: f.map(x => x.aportado), borderColor: css('--s-ing'), backgroundColor: alfa(css('--s-ing'), .5), fill: 'origin', stack: 'a', tension: .3, order: 2 },
+      { label: 'Lo que gana tu dinero', data: f.map(x => x.total - x.aportado), borderColor: css('--s-aho'), backgroundColor: alfa(css('--s-aho'), .55), fill: '-1', stack: 'a', tension: .3, order: 2 },
+      { label: 'Si lo dejas en la cuenta', data: f.map(x => x.quieto), borderColor: tinta, backgroundColor: tinta, borderDash: [6, 4], fill: false, stack: 'q', tension: .3, order: 1 }];
   }
-  const cero = f.map(() => 0), ap = f.map(x => x.aportado), tt = f.map(x => x.total);
-  const cAp = css('--s-ing'), cGan = css('--s-aho'), u = f[f.length - 1];
-  const zonas = f.map((x, i) => zona(x, i, `<b>${cuando(x)}</b><br>Tendrías ${fmt(x.total)}<br>Puesto por ti: ${fmt(x.aportado)}<br>Ganado: ${fmt(x.total - x.aportado)}<br>Sin invertir: ${fmt(x.quieto)}`)).join('');
-  return `<svg class="fut-svg" viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block" role="img" aria-label="Cómo crecería tu dinero">${g}
-    <path d="${area(ap, cero)}" fill="${cAp}" fill-opacity=".55"/><path d="${area(tt, ap)}" fill="${cGan}" fill-opacity=".6"/>
-    <path d="${linea(tt)}" fill="none" stroke="${cGan}" stroke-width="2.5"/>
-    <path d="${linea(f.map(x => x.quieto))}" fill="none" stroke="${css('--ink')}" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <circle cx="${X(u.m)}" cy="${Y(u.total)}" r="4.5" fill="${cGan}" stroke="${sur}" stroke-width="2"/>
-    ${zonas}</svg>`;
+  grafica('cFut', { type: 'line', data: { labels, datasets }, _grande: $('#futCaja'),
+    options: { scales: { y: { stacked: true, beginAtZero: true, ticks: { callback: v => ksig(v) } } },
+      plugins: { tooltip: { itemSort: (a, b) => (a.dataset.order - b.dataset.order) || (b.datasetIndex - a.datasetIndex),
+        callbacks: { title: tituloT, footer: modo === 'gan' ? items => 'Tendrías ' + fmt(f[items[0].dataIndex].total) : () => '' } } } } });
 }
 function vFuturo(){
   const F = estadoFuturo(); const v = $('#v-futuro');
@@ -1506,8 +1494,7 @@ function vFuturo(){
       + `<button type="button" data-todos>${ocu.size ? 'Ver todos' : 'Quitar todos'}</button>`;
     $('#futVer').querySelectorAll('button[data-id]').forEach(bt => bt.onclick = () => { const id = bt.dataset.id; ocu.has(id) ? ocu.delete(id) : ocu.add(id); F.ocultos = [...ocu]; pinta(); });
     $('#futVer').querySelector('[data-todos]').onclick = () => { F.ocultos = ocu.size ? [] : sim.series.map(x => x.id); pinta(); };
-    const enFs = $('#futGraf').closest('.fs');
-    $('#futGraf').innerHTML = svgFuturo(sim, anioIni, $('#futGraf').clientWidth, modo, ocu, enFs ? $('#futGraf').clientHeight - 6 : 0); conTip($('#futGraf'));
+    grafFuturo(sim, anioIni, modo, ocu);
     $('#futLey').innerHTML = modo === 'prod' ? '<p class="nota" style="margin:6px 0 0">Toca un nombre de arriba para quitarlo o ponerlo. La línea es el total de lo que ves.</p>'
       : leyenda([['Lo que pones tú', css('--s-ing')], ['Lo que gana tu dinero', css('--s-aho')], ['Si lo dejas en la cuenta', css('--ink'), 1]]);
     // Tabla cuenta a cuenta
@@ -1578,7 +1565,7 @@ function vFuturo(){
         <div class="panel"><header><h2>Cómo crecería</h2><p>Pasa el dedo o el ratón por la gráfica para ver cada año.</p>
             <div class="der chips" id="futModo"><button type="button" data-m="prod">Por fondo</button><button type="button" data-m="gan">Puesto y ganado</button></div></header>
           <div class="caja-g" id="futCaja"><div class="chips" id="futVer" style="margin-bottom:10px"></div>
-          <div id="futGraf"></div><div id="futLey"></div></div></div>
+          <div class="chart" id="futGraf"><canvas id="cFut"></canvas></div><div id="futLey"></div></div></div>
         <div class="panel"><header><h2>Cuenta a cuenta</h2><p id="futTabP"></p></header><div class="tabla-w"><table class="t-fut" id="futTab"></table></div></div>
         <div class="panel"><header><h2>¿Cuándo llegarías a…?</h2></header><div class="fila" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><label class="euros" style="width:180px"><input id="futMetaI" inputmode="decimal" value="${miles(String(F.meta))}" aria-label="Cantidad objetivo"><span>€</span></label><span id="futMeta"></span></div></div>
         <p class="nota" style="margin:0">Es una estimación. Tu histórico es lo que ha pasado hasta ahora y no garantiza lo que pasará: la rentabilidad cambia cada año y puede ser negativa. No incluye comisiones ni impuestos (en España, la ganancia de un fondo tributa cuando lo vendes).</p>
@@ -1605,10 +1592,9 @@ function vFuturo(){
   v.querySelectorAll('#futModo button').forEach(bt => bt.onclick = () => { F.modoGraf = bt.dataset.m; pinta(); });
   st._pintaFut = pinta;
   pinta();
-  ponBotonGrande($('#futCaja'), () => st._pintaFut && st._pintaFut());
 }
 // Al girar el móvil o cambiar el tamaño de la ventana, la gráfica del futuro se ajusta
-let tFut; addEventListener('resize', () => { clearTimeout(tFut); tFut = setTimeout(() => { if (st.tab === 'futuro' && st._pintaFut) st._pintaFut(); }, 200); });
+
 
 /* ═════════════ Pintar y arrancar ═════════════ */
 function render(){
