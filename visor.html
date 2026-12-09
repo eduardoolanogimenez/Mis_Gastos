@@ -91,6 +91,12 @@ h3{font-size:1rem;margin:0}
 .zbar{position:absolute;top:-4px;right:0;display:flex;gap:4px;z-index:2}
 .zbar button{width:30px;height:28px;border:1px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer;font-weight:700;color:var(--muted);line-height:1;padding:0}
 .zbar button:hover{color:var(--ink);border-color:var(--accent)}
+.zbar button{display:grid;place-items:center}
+.zbar button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.zbar .btn-grande{position:static;width:30px;height:28px;border-radius:8px;opacity:1;margin-left:4px}
+.zona{position:absolute;border:2px dashed var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);border-radius:4px;pointer-events:none;z-index:3}
+.zona-ayuda{position:absolute;top:2px;left:0;font-size:.78rem;font-weight:700;color:var(--accent);pointer-events:none;max-width:calc(100% - 190px);line-height:1.2}
+.chart.marcando canvas{cursor:crosshair}
 .panel>header .der+.zsp,.chart.zz{padding-top:30px}
 .reparto{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center}
 .reparto .dona{position:relative;height:220px}
@@ -655,7 +661,7 @@ function grafica(id, cfg){
   if (cfg.type !== 'doughnut' && cfg.type !== 'pie'){
     o.scales = o.scales || {};
     o.scales.x = Object.assign({ grid: { display: false }, ticks: { color: K.muted, maxRotation: 0, autoSkipPadding: 8 }, border: { color: K.line } }, o.scales.x || {});
-    o.scales.y = Object.assign({ grid: { color: K.line }, border: { display: false }, ticks: { color: K.muted, maxTicksLimit: 6, callback: v => cfg._pct ? pct(v) : (Math.abs(v) >= 1000 ? miles(String(Math.round(v / 100) / 10).replace('.', ',')) .replace(/,0$/, '') + ' k€' : fmt(v)) } }, o.scales.y || {});
+    o.scales.y = Object.assign({ grid: { color: K.line }, border: { display: false }, ticks: { color: K.muted, maxTicksLimit: 6, callback: (v, i, tk) => cfg._pct ? pct(v) : (Math.abs(v) >= 1000 && !(tk && tk.length > 1 && Math.abs(tk[1].value - tk[0].value) < 100) ? miles(String(Math.round(v / 100) / 10).replace('.', ',')) .replace(/,0$/, '') + ' k€' : fmt(v)) } }, o.scales.y || {});
   }
   const conZoom = ZOOM_OK() && cfg.type !== 'doughnut' && !cfg._sinZoom;
   if (conZoom){ const eje = o.indexAxis === 'y' ? 'y' : 'x';
@@ -667,16 +673,66 @@ function grafica(id, cfg){
     if (cfg.type === 'line' || d.type === 'line'){ d.borderWidth = d.borderWidth ?? 2; d.pointRadius = d.pointRadius ?? 0; d.pointHoverRadius = 5; d.tension = d.tension ?? .25; d.spanGaps = false; }
   });
   charts[id] = new Chart(el, cfg);
-  if (el.parentElement && el.parentElement.classList.contains('chart')) ponBotonGrande(el.parentElement);
-  // Botones de zoom: alejar, acercar, ver entera (doble clic también la deja entera)
+  // Una sola barra de botones arriba a la derecha: marcar zona, alejar, acercar, ver entera y pantalla completa
   const box = el.parentElement;
-  if (conZoom && box && box.classList.contains('chart')){
-    box.classList.add('zz'); box.querySelector('.zbar')?.remove();
-    const b = document.createElement('div'); b.className = 'zbar';
-    b.innerHTML = '<button type="button" data-z="0.7" aria-label="Alejar" title="Alejar">−</button><button type="button" data-z="1.4" aria-label="Acercar" title="Acercar">+</button><button type="button" data-z="0" aria-label="Ver entera" title="Ver entera">↺</button>';
-    b.querySelectorAll('button').forEach(x => x.onclick = () => { const ch = charts[id]; if (!ch) return; const z = +x.dataset.z; z ? ch.zoom(z) : ch.resetZoom(); });
-    box.appendChild(b); el.ondblclick = () => charts[id]?.resetZoom();
+  if (!box || !box.classList.contains('chart')) return;
+  box.querySelector('.zbar')?.remove(); box.querySelector(':scope > .btn-grande')?.remove(); box.querySelector('.zona')?.remove();
+  box.classList.add('zz'); box.classList.remove('marcando');
+  const b = document.createElement('div'); b.className = 'zbar';
+  if (conZoom){
+    b.innerHTML = `<button type="button" data-zona aria-pressed="false" aria-label="Marcar una zona para ampliarla" title="Marca una zona con el dedo o el ratón para ampliarla"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"><rect x="4" y="5" width="16" height="14" rx="1.5"/></svg></button>`
+      + '<button type="button" data-z="0.7" aria-label="Alejar" title="Alejar">−</button><button type="button" data-z="1.4" aria-label="Acercar" title="Acercar">+</button><button type="button" data-z="0" aria-label="Ver entera" title="Ver entera">↺</button>';
+    b.querySelectorAll('[data-z]').forEach(x => x.onclick = () => { const ch = charts[id]; if (!ch) return; const z = +x.dataset.z; z ? ch.zoom(z) : ch.resetZoom(); });
+    b.querySelector('[data-zona]').onclick = () => modoZona(id, box, !box.classList.contains('marcando'));
+    el.ondblclick = () => charts[id]?.resetZoom();
+    zonaConDedo(id, box, el);
   }
+  box.appendChild(b); ponBotonGrande(box);
+}
+/* Ampliar marcando un rectángulo (ratón o dedo) */
+function modoZona(id, box, on){
+  const ch = charts[id]; if (!ch) return;
+  box.classList.toggle('marcando', on);
+  const bt = box.querySelector('[data-zona]'); if (bt) bt.setAttribute('aria-pressed', on);
+  ch.canvas.style.touchAction = on ? 'none' : '';
+  const z = ch.options.plugins.zoom; if (z){ z.pan.enabled = !on; ch.options.plugins.tooltip.enabled = !on; ch.update('none'); }
+  let ay = box.querySelector('.zona-ayuda');
+  if (on && !ay){ ay = document.createElement('div'); ay.className = 'zona-ayuda'; ay.textContent = 'Arrastra para marcar la zona que quieres ampliar'; box.appendChild(ay); }
+  if (!on && ay) ay.remove();
+}
+function zonaConDedo(id, box, cv){
+  let ini = null, rect = null;
+  // offsetX/offsetY van en coordenadas del propio lienzo, también con la vista girada
+  const punto = e => ({ x: e.offsetX, y: e.offsetY });
+  cv.onpointerdown = e => {
+    if (!box.classList.contains('marcando')) return;
+    e.preventDefault(); cv.setPointerCapture(e.pointerId); ini = punto(e);
+    rect = document.createElement('div'); rect.className = 'zona'; box.appendChild(rect);
+  };
+  cv.onpointermove = e => {
+    if (!ini || !rect) return; const p = punto(e);
+    const x0 = Math.min(ini.x, p.x), y0 = Math.min(ini.y, p.y);
+    Object.assign(rect.style, { left: cv.offsetLeft + x0 + 'px', top: cv.offsetTop + y0 + 'px', width: Math.abs(p.x - ini.x) + 'px', height: Math.abs(p.y - ini.y) + 'px' });
+  };
+  const fin = e => {
+    if (!ini) return; const p = punto(e), a = ini; ini = null; rect?.remove(); rect = null;
+    const ch = charts[id]; if (!ch) return;
+    if (Math.abs(p.x - a.x) < 12 && Math.abs(p.y - a.y) < 12) return; // un toque: seguimos marcando
+    const ca = ch.chartArea, cx = v => Math.max(ca.left, Math.min(ca.right, v)), cy = v => Math.max(ca.top, Math.min(ca.bottom, v));
+    const sx = ch.scales.x, sy = ch.scales.y;
+    const rango = (sc, p1, p2) => { const v1 = sc.getValueForPixel(p1), v2 = sc.getValueForPixel(p2); return { min: Math.min(v1, v2), max: Math.max(v1, v2) }; };
+    const anchoX = Math.abs(p.x - a.x) >= 12, altoY = Math.abs(p.y - a.y) >= 12;
+    if (sx && anchoX){ const r = rango(sx, cx(a.x), cx(p.x)); if (sx.type === 'category'){ r.min = Math.floor(r.min); r.max = Math.ceil(r.max); } ch.zoomScale('x', r, 'none'); }
+    if (sy && altoY){ const r = rango(sy, cy(a.y), cy(p.y));
+      if (sy.type === 'category'){ r.min = Math.floor(r.min); r.max = Math.ceil(r.max); }
+      else { // límites redondos para que las marcas del eje no se repitan
+        const cr = (r.max - r.min) / 5, e = Math.pow(10, Math.floor(Math.log10(cr || 1))), paso = [1, 2, 2.5, 5, 10].map(k => k * e).find(k => k >= cr) || e;
+        r.min = Math.floor(r.min / paso) * paso; r.max = Math.ceil(r.max / paso) * paso; }
+      ch.zoomScale('y', r, 'none'); }
+    ch.update();
+    modoZona(id, box, false);
+  };
+  cv.onpointerup = fin; cv.onpointercancel = () => { ini = null; rect?.remove(); rect = null; };
 }
 function leyenda(items){ return `<div class="leyenda">${items.map(([t, c, linea]) => `<span><i style="background:${c};${linea ? 'height:3px;vertical-align:3px;border-radius:2px' : ''}"></i>${esc(t)}</span>`).join('')}</div>`; }
 function sparkline(vals, color, w = 90, h = 24){
@@ -708,11 +764,11 @@ function tituloGraf(caja){
   const p = caja.closest('.panel'); return (p && p.querySelector('h2')?.textContent) || 'Gráfica';
 }
 function ponBotonGrande(caja, alCambiar){
-  if (!caja || caja.querySelector(':scope > .btn-grande')) return;
+  if (!caja || caja.querySelector('.btn-grande')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-grande'; b.title = 'Ver en pantalla completa'; b.setAttribute('aria-label', 'Ver en pantalla completa');
   b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   b.onclick = e => { e.stopPropagation(); abrirGrande(caja, alCambiar); };
-  caja.appendChild(b);
+  const barra = caja.querySelector(':scope > .zbar'); (barra || caja).appendChild(b);
 }
 function abrirGrande(caja, alCambiar){
   cerrarGrande();
