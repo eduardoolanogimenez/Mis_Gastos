@@ -209,7 +209,10 @@ html.con-fs,html.con-fs body{overflow:hidden}
 .res-fut{display:grid;gap:4px}
 .res-fut p{margin:0;color:var(--muted)}
 .fut-svg text{font-family:var(--f-body);font-size:11px;fill:var(--muted)}
-.t-fut th,.t-fut td,.t-ap th,.t-ap td{white-space:nowrap}
+.t-fut th,.t-fut td,.t-ap th,.t-ap td,.t-ho th,.t-ho td{white-space:nowrap}
+.t-ho tr.fuera td{opacity:.45}.t-ho tr.fuera td:first-child{text-decoration:line-through}.t-ho small{color:var(--muted);font-weight:500}
+.t-ho tfoot td{font-weight:800;border-top:2px solid var(--line)}.t-ho .fuerte{font-weight:800}
+.hormiga-k{margin-bottom:6px}
 .t-ap th:first-child,.t-ap td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
 .t-ap tfoot td{font-weight:800}.t-ap tfoot tr:first-child td{border-top:2px solid var(--line)}
 .t-ap tr.sub-t td{font-weight:500;color:var(--muted)}
@@ -1289,6 +1292,7 @@ function vHabitos(){
       <div class="chips" id="chipsFijo">${fij.map(x => `<button type="button" data-c="${x.c.id}" class="${x.f ? 'fijo' : ''}" aria-pressed="${x.f}">${x.f ? '📌' : ''} ${esc(x.c.nombre)}</button>`).join('')}</div>
       <p class="nota">${n ? `Cada mes tienes unos <b>${fmt(mF)}</b> de gastos fijos (${pct(mF / Math.max(1, mF + mV))} de lo que gastas). El resto, unos <b>${fmt(mV)}</b>, es lo que puedes ajustar si quieres ahorrar más.` : ''} <button type="button" class="btn" id="fijReset" style="min-height:30px;padding:3px 10px;margin-left:6px">Volver a la propuesta automática</button></p>
       <div class="chart" style="margin-top:8px"><canvas id="cFij"></canvas></div>${leyenda([['Fijos', css('--s-y2')], ['Variables', css('--s-per')]])}</div>
+    <div class="panel" id="hormiga"></div>
     <div class="g2">
       <div class="panel"><header><h2>Presupuestos</h2><p>${pres.length ? `Los límites que tienes en la app, con el gasto de ${u ? MESES[u - 1].toLowerCase() : '—'}.` : 'No tienes presupuestos en la app. Ponlos en Ajustes → Presupuestos y aparecerán aquí con un semáforo.'}</p></header>
         ${pres.length ? `<div class="tabla-w"><table><thead><tr><th>Categoría</th><th class="n">Límite</th><th class="n">Media</th><th class="n">Último mes</th><th>Cómo vas</th><th class="n">Meses pasado</th></tr></thead><tbody>${pres.map(p => `<tr><td>${esc(p.c.nombre)}</td><td class="n">${fmt(p.lim)}</td><td class="n">${fmt(p.med)}</td><td class="n">${fmt(p.ult)}</td><td><span class="chip ${p.uso > 1 ? 'mal' : p.uso >= .8 ? 'aviso-c' : 'bien'}">${p.uso > 1 ? '✕ Pasado' : p.uso >= .8 ? '! Cerca' : '✓ Bien'} · ${pct(p.uso)}</span></td><td class="n">${p.pasado} de ${u}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>
@@ -1301,6 +1305,66 @@ function vHabitos(){
   grafica('cFij', { type:'bar', data:{ labels: MC, datasets:[{ label:'Fijos', data: fijMes, backgroundColor: css('--s-y2'), borderSkipped: false, borderRadius: 3 }, { label:'Variables', data: varMes, backgroundColor: css('--s-per'), borderSkipped: false, borderRadius: 3 }] }, options:{ scales:{ x:{ stacked: true }, y:{ stacked: true } } } });
   v.querySelectorAll('#chipsFijo button').forEach(b => b.onclick = () => { const o = lsGet('mis-finanzas:fijos', {}); o[b.dataset.c] = !esFijo(b.dataset.c); lsSet('mis-finanzas:fijos', o); vHabitos(); });
   $('#fijReset').onclick = () => { lsSet('mis-finanzas:fijos', {}); vHabitos(); };
+  pintaHormiga();
+}
+/* ═════════════ Gastos hormiga: pequeños y repetidos ═════════════ */
+function pintaHormiga(){
+  const caja = $('#hormiga'); if (!caja) return;
+  const H = Object.assign({ lim: 10, veces: 3, fuera: [] }, lsGet('mis-finanzas:hormiga', {}));
+  const guarda = () => lsSet('mis-finanzas:hormiga', H);
+  const y = st.y, u = ultimoMes(y), n = Math.max(1, u);
+  const esFij = id => { const o = lsGet('mis-finanzas:fijos', {}); return typeof esFijo === 'function' ? esFijo(id) : !!o[id]; };
+  const peq = a => st.M.movs.filter(x => x.y === a && x.tipo === 'g' && !x.agg && x.imp > 0 && x.imp <= H.lim && x.m <= u && (!st.cta || x.cta === st.cta) && !esFij(x.cat));
+  const ms = peq(y), msP = peq(y - 1);
+  // Agrupamos por categoría; es hormiga si se repite de media al menos "veces" al mes
+  const grupos = {}; ms.forEach(x => { (grupos[x.cat] = grupos[x.cat] || []).push(x); });
+  const todos = Object.entries(grupos).map(([id, xs]) => ({ id, c: st.M.cat(id), xs, n: xs.length, t: sum(xs.map(x => x.imp)), tP: sum(msP.filter(x => x.cat === id).map(x => x.imp)) }))
+    .filter(g => g.n / n >= H.veces).sort((a, b) => b.t - a.t);
+  const vale = todos.filter(g => !H.fuera.includes(g.id)), ids = new Set(vale.map(g => g.id));
+  const tot = sum(vale.map(g => g.t)), veces = sum(vale.map(g => g.n)), totP = sum(vale.map(g => g.tP));
+  const alMes = tot / n, alAnio = alMes * 12;
+  const xsH = ms.filter(x => ids.has(x.cat));
+  const wd = DIAS.map((_, i) => sum(xsH.filter(x => x.wd === i).map(x => x.imp))), dMax = wd.indexOf(Math.max(...wd));
+  const finde = tot ? (wd[5] + wd[6]) / tot : 0;
+  const hayP = st.M.movs.some(x => x.y === y - 1 && x.tipo === 'g' && !x.agg);
+  const nombre = g => (g.c ? (g.c.emoji ? g.c.emoji + ' ' : '') + g.c.nombre : 'Sin categoría');
+  const mesTxt = u ? (u === 12 ? 'el año' : 'enero a ' + MESES[u - 1].toLowerCase()) : '';
+  const cabeza = `<header><h2>Gastos hormiga</h2><p>Compras pequeñas que se repiten mucho y, sumadas, se notan: el café, el snack, el billete suelto… Cuenta los gastos de hasta el límite que pongas en las categorías donde compras así a menudo. No cuenta tus gastos fijos.</p></header>
+    <div class="fila" style="display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
+      <label class="campo2" style="width:130px"><span class="et">Hasta</span><span class="euros"><input id="hoLim" inputmode="decimal" value="${String(H.lim).replace('.', ',')}" aria-label="Importe máximo de un gasto hormiga"><span>€</span></span></label>
+      <label class="campo2" style="width:170px"><span class="et">Al menos</span><span class="euros"><input id="hoVeces" inputmode="decimal" value="${String(H.veces).replace('.', ',')}" aria-label="Veces al mes"><span>veces/mes</span></span></label>
+    </div><div id="hoCuerpo"></div>`;
+  // Los controles se pintan una vez, para no perder lo que estás escribiendo
+  if (!caja.querySelector('#hoCuerpo')) caja.innerHTML = cabeza;
+  $('#hoCuerpo').innerHTML = `${H.fuera.length ? `<button type="button" class="btn mini" id="hoReset" style="margin-bottom:10px">Volver a contar todas (${H.fuera.length} quitadas)</button>` : ''}
+    ${!todos.length ? `<p class="nota">Con estos números no hay gastos hormiga en ${y}. Prueba a subir el límite o bajar las veces al mes.</p>` : `
+    <div class="kpis hormiga-k">
+      <div class="kpi"><span>En ${mesTxt}</span><b class="num">${fmt(tot)}</b><em>${veces} compras</em></div>
+      <div class="kpi"><span>Al mes</span><b class="num">${fmt(alMes)}</b><em>${Math.round(veces / n)} compras de ${fmt(veces ? tot / veces : 0)}</em></div>
+      <div class="kpi"><span>A este ritmo, en un año</span><b class="num">${fmt(alAnio)}</b><em>si sigues igual</em></div>
+      <div class="kpi"><span>Frente a ${y - 1}</span><b class="num ${!totP ? '' : tot > totP ? 'neg' : 'pos'}">${totP ? (tot >= totP ? '+' : '−') + pct(Math.abs(tot / totP - 1)) : '—'}</b><em>${totP ? fmt(totP) + ' en los mismos meses' : msP.length ? 'no tenías estos gastos' : 'sin gastos apuntados uno a uno'}</em></div>
+    </div>
+    <p class="nota">${tot ? `Donde más se te van es en <b>${esc(nombre(vale[0] || todos[0]))}</b>. Caen sobre todo los <b>${DIAS[dMax].toLowerCase().replace(/([^s])$/, '$1s')}</b>, y el fin de semana se lleva el ${pct(finde)}.` : ''} Toca una categoría para quitarla si esos gastos no te parecen hormiga (por ejemplo, el billete de transporte de cada día).</p>
+    <div class="g2" style="margin-top:6px">
+      <div class="tabla-w"><table class="t-ho"><thead><tr><th>Categoría</th><th class="n">Veces</th><th class="n">Al mes</th><th class="n">Media</th><th class="n">En un año</th><th class="n">vs ${y - 1}</th></tr></thead><tbody>
+        ${todos.map(g => { const fuera = H.fuera.includes(g.id), d = g.tP ? g.t / g.tP - 1 : null;
+          return `<tr class="clic ${fuera ? 'fuera' : ''}" data-c="${g.id}" title="${fuera ? 'Toca para volver a contarla' : 'Toca para quitarla'}"><td><span class="cat-n"><span class="dot" style="background:${colorCat(g.c)}"></span>${esc(nombre(g))}${fuera ? ' <small>(quitada)</small>' : ''}</span></td>
+            <td class="n">${g.n}<small> · ${(g.n / n).toFixed(1).replace('.', ',')}/mes</small></td><td class="n">${fmt(g.t / n)}</td><td class="n">${fmt(g.t / g.n)}</td><td class="n fuerte">${fmt(g.t / n * 12)}</td>
+            <td class="n ${d === null ? '' : d > 0 ? 'neg' : 'pos'}">${d === null ? '—' : (d >= 0 ? '+' : '−') + pct(Math.abs(d))}</td></tr>`; }).join('')}
+      </tbody>${vale.length ? `<tfoot><tr><td>Total</td><td class="n">${veces}</td><td class="n">${fmt(alMes)}</td><td class="n">${fmt(veces ? tot / veces : 0)}</td><td class="n">${fmt(alAnio)}</td><td></td></tr></tfoot>` : ''}</table></div>
+      <div><h3>Cada mes</h3><div class="chart"><canvas id="cHormiga"></canvas></div>${leyenda([[String(y), css('--s-gas')]].concat(hayP ? [[String(y - 1), css('--muted'), 1]] : []))}</div>
+    </div>`}`;
+  const num = v => { const x = Number(String(v).replace(',', '.')); return isFinite(x) ? x : 0; };
+  const cambia = () => { clearTimeout(pintaHormiga.t); pintaHormiga.t = setTimeout(() => { guarda(); pintaHormiga(); }, 350); };
+  $('#hoLim').oninput = e => { H.lim = Math.max(0.5, num(e.target.value)); cambia(); };
+  $('#hoVeces').oninput = e => { H.veces = Math.max(0.5, num(e.target.value)); cambia(); };
+  if ($('#hoReset')) $('#hoReset').onclick = () => { H.fuera = []; guarda(); pintaHormiga(); };
+  caja.querySelectorAll('tr[data-c]').forEach(tr => tr.onclick = () => { const id = tr.dataset.c; H.fuera = H.fuera.includes(id) ? H.fuera.filter(x => x !== id) : H.fuera.concat(id); guarda(); pintaHormiga(); });
+  if (todos.length){
+    const porMes = (xs, lim) => MC.map((_, i) => i >= lim ? null : sum(xs.filter(x => x.m === i + 1 && ids.has(x.cat)).map(x => x.imp)));
+    grafica('cHormiga', { type: 'bar', data: { labels: MC, datasets: [
+      { label: String(y), data: porMes(ms, u), backgroundColor: css('--s-gas'), order: 2 }].concat(!hayP ? [] : [{ type: 'line', label: String(y - 1), data: porMes(peq(y - 1).concat(st.M.movs.filter(x => x.y === y - 1 && x.tipo === 'g' && !x.agg && x.imp > 0 && x.imp <= H.lim && x.m > u && (!st.cta || x.cta === st.cta) && !esFij(x.cat))), 12), borderColor: css('--muted'), backgroundColor: css('--muted'), borderDash: [5, 4], order: 1 }]) } });
+  }
 }
 function calendario(y, porDia){
   const c = 13, g = 3, ini = new Date(y, 0, 1), off = (ini.getDay() + 6) % 7;
