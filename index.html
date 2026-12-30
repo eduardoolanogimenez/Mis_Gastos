@@ -287,6 +287,23 @@ h2{font-size:19px;margin:26px 0 10px}
 .inv .d{text-align:right}
 .inv .d b{display:block;font-size:17px}
 .inv .d small{font-size:14px}
+.ley-inv{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px}
+.ley-inv button,.ley-inv span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 11px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.ley-inv span{border:0;padding:2px 4px;cursor:default;color:var(--muted)}
+.ley-inv button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.ley-inv i{width:11px;height:11px;border-radius:3px;flex:none}.ley-inv i.dash{height:0;border-top:2px dashed var(--muted);border-radius:0;width:16px}
+.graf-ancha{margin-inline:-10px;padding:12px 0 12px}
+.graf-ancha>*:not(.chart-box){margin-inline:12px}
+.graf-ancha .chart-box{margin-inline:6px}
+.rep-barra{display:flex;height:16px;border-radius:8px;overflow:hidden;gap:2px;background:var(--surface)}
+.rep-barra i{display:block;height:100%}
+.rep-lista{display:grid;gap:9px;margin-top:14px}
+.rep-lista small{width:44px;text-align:right;color:var(--muted);font-size:14px}
+.rep-lista div{display:flex;align-items:center;gap:8px;font-size:15px}.rep-lista span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rep-lista i{width:11px;height:11px;border-radius:3px;flex:none}
+.inv .spark{flex:none;width:64px;height:36px}
+
+
 .kpis{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin:2px 0 12px}
 .kpis div{padding:10px 0;border-bottom:1px solid var(--line)}
 .kpis div:nth-child(odd){padding-right:10px;border-right:1px solid var(--line)}
@@ -2733,14 +2750,12 @@ function renderAhorro(){
     : `<div class="cifra"><div class="label">Tienes ahorrado e invertido</div><div class="valor num">${fmt(total)}</div></div>`}
     <p class="comparas">Has metido <b>${fmt0(apo)}</b> · ${gan>=0 ? 'has ganado' : 'has perdido'} <b class="${gan>=0?'down':'up'}">${fmt(Math.abs(gan))}</b>${apo>0 ? ' (' + pct(gan/apo*100) + ')' : ''}</p>
     ${conTicker ? `<button type="button" class="btn ghost mini" id="btnCot">Actualizar cotizaciones${ultC ? ' · última a las ' + ultC.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}) + (ultC.toDateString()!==new Date().toDateString() ? ' del ' + ultC.toLocaleDateString('es-ES',{day:'numeric',month:'short'}) : '') : ''}</button>` : ''}
-    <h2>Evolución</h2>
-    <div class="rango">${[['12m','12 meses'],['todo','Todo']].map(([k,l]) => `<button type="button" data-r="${k}" aria-pressed="${st.rangoInv===k}">${l}</button>`).join('')}</div>
-    <div class="panel"><div class="chart-box" style="height:240px"><canvas id="cInv"></canvas></div></div>
+    ${graficaInvHTML()}
     <button type="button" class="banner" id="bSimA"><span>📅 <b>Simulador del año</b>: pon lo que gastas al mes y mira cómo cerrarías el año</span><span class="flecha">›</span></button>
     <button type="button" class="banner" id="bSim"><span>✂️ <b>Simulador de recortes</b>: ¿cuánto ahorrarías gastando un poco menos?</span><span class="flecha">›</span></button>
     ${objetivosHTML(total, cta)}
     <h2>Tus cuentas e inversiones</h2>
-    <div class="grupo">${E.map(({v,e}) => `<button type="button" class="inv" data-i="${v.id}"><span class="emo" style="background:color-mix(in srgb, ${v.color} 16%, transparent)">${v.emoji || TIPOS_INV[v.tipo].e}</span>
+    <div class="grupo">${E.map(({v,e}) => `<button type="button" class="inv" data-i="${v.id}">${PROP_INV === 'C' ? sparkInv(v) : `<span class="emo" style="background:color-mix(in srgb, ${v.color} 16%, transparent)">${v.emoji || TIPOS_INV[v.tipo].e}</span>`}
       <span class="txt"><span class="n">${esc(v.nombre)}</span><span class="s">${TIPOS_INV[v.tipo].n}${e.ult ? ' · al ' + new Date(e.ult+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}) : ''}</span>${sinAct.has(v.id) ? '<span class="tag tag-pend">Sin actualizar</span>' : ''}</span>
       <span class="d num"><b>${fmt(e.valor)}</b>${e.aportado > 0 ? `<small class="${e.gan>=0?'down':'up'}">${pct(e.gan/e.aportado*100)}</small>` : ''}</span></button>`).join('')}</div>
     <button class="btn ghost" type="button" id="nInv">Añadir cuenta o inversión</button>
@@ -2753,14 +2768,76 @@ function renderAhorro(){
   const bs = $('#bSim', sec); if (bs) bs.onclick = simulador;
   const bsa = $('#bSimA', sec); if (bsa) bsa.onclick = simuladorAnio;
   const no = $('#nObj', sec); if (no) no.onclick = () => editarObjetivo();
-  let meses = mesesInv(vs.map(v => v.id)); if (st.rangoInv==='12m') meses = meses.slice(-12);
-  dibujar('inv', $('#cInv'), { type:'line', data:{ labels: meses.map(x => MC[x.m] + ' ' + String(x.y).slice(2)),
-    datasets: vs.map(v => ({ label: v.nombre, data: meses.map(x => Math.max(0, estadoInv(v, x.fin).valor)), borderColor: v.color, backgroundColor: v.color + 'BB', fill: true, borderWidth: 1, pointRadius: 0, tension: .2 })) },
-    options:{ maintainAspectRatio:false, interaction:{ mode:'index', intersect:false },
-      plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, boxHeight:10 } }, tooltip:{ itemSort:(a,b)=>b.raw-a.raw, callbacks:{ label:x => ' ' + x.dataset.label + ': ' + fmt0(x.raw), footer: xs => 'Total: ' + fmt0(xs.reduce((s,x)=>s+x.raw,0)) } } },
-      scales:{ y:{ stacked:true, ticks:{ callback:v=>fmt0(v), maxTicksLimit:6 } }, x:{ grid:{ display:false }, ticks:{ maxTicksLimit:7 } } } } });
+  sec.querySelectorAll('[data-mi]').forEach(b => b.onclick = () => { st.modoInv = b.dataset.mi; renderAhorro(); });
+  dibujarInv(vs);
 }
 
+/* ── Gráfica de ahorro e inversión ── */
+const PROP_INV = 'C';
+const etMes = x => x.m === 0 ? MC[0] + ' ' + String(x.y).slice(2) : MC[x.m];
+function graficaInvHTML(){
+  const rango = `<div class="rango">${[['12m','12 meses'],['todo','Todo']].map(([k,l]) => `<button type="button" data-r="${k}" aria-pressed="${st.rangoInv===k}">${l}</button>`).join('')}`;
+  if (PROP_INV === 'A') return `<h2>Evolución</h2>${rango}</div><div class="panel graf-ancha"><div class="chart-box" style="height:340px"><canvas id="cInv"></canvas></div><div class="ley-inv" id="leyInv"></div></div>`;
+  if (PROP_INV === 'B'){ const modo = st.modoInv || 'total';
+    return `<h2>Evolución</h2>${rango}<span style="flex:1"></span>${[['total','Total'],['fondos','Por fondo']].map(([k,l]) => `<button type="button" data-mi="${k}" aria-pressed="${modo===k}">${l}</button>`).join('')}</div>
+      <div class="panel graf-ancha"><div class="chart-box" style="height:320px"><canvas id="cInv"></canvas></div><div class="ley-inv" id="leyInv"></div></div>
+      <h2>Cómo lo tienes repartido</h2><div class="panel" id="repInv"></div>`; }
+  return `<h2>Evolución</h2>${rango}</div><div class="panel graf-ancha"><div class="chart-box" style="height:300px"><canvas id="cInv"></canvas></div><div class="ley-inv" id="leyInv"></div></div>`;
+}
+function sparkInv(v){
+  const ms = mesesInv([v.id]).slice(-12); if (ms.length < 2) return '<span class="spark"></span>';
+  const E = ms.map(x => estadoInv(v, x.fin)), ys = E.map(e => e.valor), ap = E.map(e => e.aportado);
+  const mn = Math.min(...ys, ...ap), mx = Math.max(...ys, ...ap), W = 64, H = 36;
+  const X = i => (2 + i / (ys.length - 1) * (W - 4)).toFixed(1), Y = y => (H - 3 - (mx > mn ? (y - mn) / (mx - mn) : .5) * (H - 6)).toFixed(1);
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${ap.map((y,i)=>X(i)+','+Y(y)).join(' ')}" fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="3 2.5"/><polyline points="${ys.map((y,i)=>X(i)+','+Y(y)).join(' ')}" fill="none" stroke="${v.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(ys.length-1)}" cy="${Y(ys[ys.length-1])}" r="2.8" fill="${v.color}"/></svg>`;
+}
+function dibujarInv(vs){
+  let meses = mesesInv(vs.map(v => v.id)); if (st.rangoInv==='12m') meses = meses.slice(-12);
+  const labels = meses.map(etMes), E = vs.map(v => meses.map(x => estadoInv(v, x.fin)));
+  const ejeX = { grid:{ display:false }, border:{ display:false }, ticks:{ maxRotation:0, autoSkip:true, maxTicksLimit: 6, padding: 6, align: 'inner' } };
+  const kE = v => Math.abs(v) >= 1000 ? (Math.round(v/100)/10).toString().replace('.', ',').replace(/,0$/, '') + ' k€' : fmt0(v);
+  // Eje Y pegado a los datos: límites en marcas redondas, sin huecos de más
+  const ejeY = (mn, mx, cero) => {
+    let paso = 1, lo = 0, hi = 1;
+    for (const k of [1, 2, 2.5, 5].flatMap(f => [1, 10, 100, 1e3, 1e4, 1e5, 1e6].map(e => f * e)).sort((a, b) => a - b)){
+      lo = cero ? 0 : Math.floor(mn / k) * k; hi = Math.ceil(mx / k) * k; if (hi === mx) hi += k * 0; if ((hi - lo) / k <= 6){ paso = k; break; } }
+    // Las cifras del eje van dentro de la gráfica, encima de cada línea: la gráfica usa todo el ancho
+    return { min: lo, max: hi, border:{ display:false }, grid:{ color: cssVar('--grid'), drawTicks:false }, ticks:{ callback: kE, stepSize: paso, mirror: true, padding: 0, labelOffset: -9, z: 1, font:{ size: 11 }, showLabelBackdrop: true, backdropColor: cssVar('--surface') + 'D9', backdropPadding: { x: 3, y: 1 } }, afterFit: sc => { sc.width = 0; } };
+  };
+  // Relleno suave que se desvanece hacia abajo
+  const ley = $('#leyInv');
+  const porFondo = PROP_INV === 'A' || (PROP_INV === 'B' && st.modoInv === 'fondos');
+  if (porFondo){
+    dibujar('inv', $('#cInv'), { type:'line', data:{ labels, datasets: vs.map((v, i) => ({ label: v.nombre, data: E[i].map(e => Math.max(0, e.valor)), borderColor: v.color, backgroundColor: v.color + '38', fill: i ? '-1' : 'origin', borderWidth: 1.6, pointRadius: 0, pointHoverRadius: 4, pointHoverBorderWidth: 2, pointHoverBackgroundColor: cssVar('--surface'), tension: .3 })) },
+      options:{ maintainAspectRatio:false, layout:{ padding:{ left: 2, right: 4, top: 16 } }, interaction:{ mode:'index', intersect:false },
+        plugins:{ legend:{ display:false }, tooltip:{ itemSort:(a,b)=>b.raw-a.raw, callbacks:{ label:x => ' ' + x.dataset.label + ': ' + fmt0(x.raw), footer: xs => 'Total: ' + fmt0(xs.reduce((s,x)=>s+x.raw,0)) } } },
+        scales:{ y:{ stacked:true, ...ejeY(0, Math.max(...meses.map((_, k) => E.reduce((s, x) => s + Math.max(0, x[k].valor), 0))), true) }, x: ejeX } } });
+    // Leyenda táctil: toca un fondo para quitarlo o ponerlo
+    ley.innerHTML = vs.map((v, i) => `<button type="button" data-li="${i}" aria-pressed="true"><i style="background:${v.color}"></i>${esc(v.nombre)}</button>`).join('');
+    ley.querySelectorAll('[data-li]').forEach(b => b.onclick = () => { const ch = charts.inv, i = +b.dataset.li, on = ch.isDatasetVisible(i); ch.setDatasetVisibility(i, !on);
+      // El eje se ajusta a lo que queda a la vista
+      const vis = vs.map((_, j) => ch.isDatasetVisible(j)), mx = Math.max(1, ...meses.map((_, k) => E.reduce((s, x, j) => s + (vis[j] ? Math.max(0, x[k].valor) : 0), 0)));
+      Object.assign(ch.options.scales.y, ejeY(0, mx, true)); ch.update(); b.setAttribute('aria-pressed', !on); });
+  } else {
+    const val = meses.map((_, k) => E.reduce((s, x) => s + x[k].valor, 0)), apo = meses.map((_, k) => E.reduce((s, x) => s + x[k].aportado, 0));
+    const ac = cssVar('--acento');
+    dibujar('inv', $('#cInv'), { type:'line', data:{ labels, datasets: [
+        { label:'Aportado', data: apo, borderColor: cssVar('--muted'), borderDash:[4,4], borderWidth:1.5, pointRadius:0, pointHoverRadius:0, fill:false, tension:.3 },
+        { label:'Valor', data: val, borderColor: ac, borderWidth:2.5, pointRadius: val.map((_, k) => k === val.length - 1 ? 4 : 0), pointBackgroundColor: ac, pointBorderColor: cssVar('--surface'), pointBorderWidth: 2, pointHoverRadius:5, tension:.3,
+          fill:{ target:'-1', above: ac + '1F', below: cssVar('--neg') + '1F' } }] },
+      options:{ maintainAspectRatio:false, layout:{ padding:{ left: 2, right: 4, top: 16 } }, interaction:{ mode:'index', intersect:false },
+        plugins:{ legend:{ display:false }, tooltip:{ itemSort:(a,b)=>b.datasetIndex-a.datasetIndex, callbacks:{ label:x => ' ' + x.dataset.label + ': ' + fmt0(x.raw), footer: xs => { const v = xs.find(x => x.dataset.label==='Valor'), a = xs.find(x => x.dataset.label==='Aportado'); return v && a ? 'Ganancia: ' + (v.raw - a.raw >= 0 ? '+' : '') + fmt0(v.raw - a.raw) : ''; } } } },
+        scales:{ y: ejeY(Math.min(...val, ...apo), Math.max(...val, ...apo), false), x: ejeX } } });
+    const g = val[val.length-1] - apo[apo.length-1];
+    ley.innerHTML = `<span><i style="background:${ac}"></i>Lo que vale</span><span><i class="dash"></i>Lo que has metido</span><span><i style="background:${ac}33"></i>Ganancia ${g >= 0 ? '+' : ''}${fmt0(g)}</span>`;
+  }
+  const rep = $('#repInv');
+  if (rep){
+    const fin = vs.map(v => ({ v, e: estadoInv(v) })).sort((a, b) => b.e.valor - a.e.valor), T = fin.reduce((s, x) => s + Math.max(0, x.e.valor), 0) || 1;
+    rep.innerHTML = `<div class="rep-barra">${fin.map(x => `<i style="width:${Math.max(0, x.e.valor)/T*100}%;background:${x.v.color}"></i>`).join('')}</div>
+      <div class="rep-lista">${fin.map(x => `<div><i style="background:${x.v.color}"></i><span>${esc(x.v.nombre)}</span><b class="num">${fmt0(x.e.valor)}</b><small class="num">${Math.round(Math.max(0, x.e.valor)/T*100)} %</small></div>`).join('')}</div>`;
+  }
+}
 function detalleInv(id){
   const v = inv(id); if (!v) return;
   const e = estadoInv(v);

@@ -118,6 +118,10 @@ h3{font-size:1rem;margin:0}
 .mini p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.4}
 @media (max-width:560px){.reparto{grid-template-columns:minmax(0,1fr)}}
 .leyenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted);margin-top:8px}
+.leyenda span{cursor:pointer;user-select:none;border-radius:6px;padding:2px 4px;margin:-2px -4px}
+.leyenda span:hover{background:var(--surface-2)}
+.leyenda span.off{opacity:.4;text-decoration:line-through}
+.panel .chart.ancha{margin-inline:-10px}
 .leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .nota{font-size:.82rem;color:var(--muted);margin:8px 0 0}
 
@@ -682,7 +686,26 @@ function grafica(id, cfg){
       d.pointRadius = r; d.pointHoverRadius = Math.max(5, r + 2);
       d.pointBackgroundColor = d.pointBackgroundColor ?? d.borderColor; d.pointBorderColor = d.pointBorderColor ?? K.surface; d.pointBorderWidth = r ? 1.5 : 0; }
   });
+  // Gráficas de líneas a todo lo ancho: cifras del eje dentro, relleno suave y eje Y pegado a los datos
+  const esLinea = cfg.type === 'line' && o.indexAxis !== 'y';
+  if (esLinea){
+    const apil = !!o.scales.y.stacked;
+    (cfg.data.datasets || []).forEach((d, i) => {
+      if (!d.fill) return;
+      if (typeof d.backgroundColor === 'string' && /^#[0-9a-f]{6}/i.test(d.backgroundColor)) d.backgroundColor = d.backgroundColor.slice(0, 7) + '38';
+      if (apil && d.fill === true) d.fill = i ? '-1' : 'origin'; // cada capa rellena solo su franja, sin oscurecer las de abajo
+      d.borderWidth = Math.min(d.borderWidth || 2, 1.8); d.pointRadius = 0; d.pointHoverRadius = 4; // áreas limpias: el punto sale al tocar
+    });
+    Object.assign(o.scales.y.ticks, { mirror: true, padding: 0, labelOffset: -9, z: 1, font: { size: 11 }, showLabelBackdrop: true, backdropColor: K.surface + 'D9', backdropPadding: { x: 3, y: 1 } });
+    o.scales.y.afterFit = sc => { sc.width = 0; };
+    o.scales.y.grid = Object.assign(o.scales.y.grid || {}, { drawTicks: false });
+    o.scales.x.ticks = Object.assign({ maxRotation: 0, autoSkipPadding: 10 }, o.scales.x.ticks || {}, { maxRotation: 0 }); o.scales.x.border = { display: false };
+    o.layout = { padding: { left: 2, right: 4, top: Math.max(16, o.layout?.padding?.top || 0) } };
+    if (o.scales.y.min === undefined && o.scales.y.max === undefined && !o.scales.y.beginAtZero) cfg._ajustaY = true;
+  }
   charts[id] = new Chart(el, cfg);
+  if (cfg._ajustaY){ const ch = charts[id]; ch.$ajustaY = () => ajustaEjeY(ch); ch.$ajustaY(); ch.update('none'); }
+  if (esLinea && el.parentElement) el.parentElement.classList.add('ancha');
   // Una sola barra de botones arriba a la derecha: marcar zona, alejar, acercar, ver entera y pantalla completa
   const box = el.parentElement;
   if (!box || !box.classList.contains('chart')) return;
@@ -699,6 +722,32 @@ function grafica(id, cfg){
   }
   box.appendChild(b); ponBotonGrande(cfg._grande || box, cfg._alCambiar, b);
 }
+/* Eje Y con límites redondos pegados a lo que se ve (se recalcula al quitar series) */
+function ajustaEjeY(ch){
+  const st2 = !!ch.options.scales.y.stacked, n = ch.data.labels.length;
+  const vis = ch.data.datasets.map((d, i) => ch.isDatasetVisible(i) && !d.hidden ? d : null).filter(Boolean);
+  const num = v => v === null || v === undefined ? null : typeof v === 'object' ? v.y : v;
+  let vals = [];
+  if (st2){ for (let k = 0; k < n; k++){ let pos = 0, neg = 0; vis.forEach(d => { const v = num(d.data[k]); if (v > 0) pos += v; else if (v < 0) neg += v; }); vals.push(pos, neg); } }
+  else vis.forEach(d => d.data.forEach(v => { v = num(v); if (v !== null && isFinite(v)) vals.push(v); }));
+  if (!vals.length) return;
+  let mn = Math.min(...vals), mx = Math.max(...vals);
+  const cero = st2 || (mn >= 0 && mn < mx * .35) || mx <= 0;
+  if (mn > 0 && cero) mn = 0; if (mx < 0 && cero) mx = 0;
+  if (mx === mn){ mx = mn + (Math.abs(mn) || 1); }
+  const pasos = [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7].flatMap(e => [1, 2, 2.5, 5].map(f => f * Math.pow(10, e))).sort((a, b) => a - b);
+  for (const k of pasos){ const lo = Math.floor(mn / k) * k, hi = Math.ceil(mx / k) * k;
+    if ((hi - lo) / k <= 5){ Object.assign(ch.options.scales.y, { min: lo, max: hi }); ch.options.scales.y.ticks.stepSize = k; break; } }
+}
+/* Tocar la leyenda quita o pone esa serie en las gráficas de su recuadro */
+document.addEventListener('click', e => {
+  const it = e.target.closest('.leyenda span'); if (!it) return;
+  const caja = it.closest('.panel, .fs') || document; const nombre = it.textContent.trim();
+  const cs = [...caja.querySelectorAll('canvas')].map(c => Object.values(charts).find(ch => ch && ch.canvas === c)).filter(Boolean);
+  let hecho = false;
+  cs.forEach(ch => ch.data.datasets.forEach((d, i) => { if ((d.label || '').trim() === nombre){ ch.setDatasetVisibility(i, !ch.isDatasetVisible(i)); hecho = true; it.classList.toggle('off', !ch.isDatasetVisible(i)); } }));
+  if (hecho) cs.forEach(ch => { if (ch.$ajustaY) ch.$ajustaY(); ch.update(); });
+});
 /* Ampliar marcando un rectángulo (ratón o dedo) */
 function modoZona(id, box, on){
   const ch = charts[id]; if (!ch) return;
